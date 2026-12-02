@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 import { pitch, profile } from './data'
+import { Roll } from './fx/GenZ'
 
 const DeskScene = lazy(() => import('./hero3d/DeskScene'))
 
@@ -19,17 +20,24 @@ const fade = (v: number) => Math.min(1, Math.max(0, v))
 function Pitch() {
   return (
     <>
+      <p className="status-pill mb-5">
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-75" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+        </span>
+        Open to work · freelance &amp; full-time
+      </p>
       <h1 className="font-display text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-6xl">
         {pitch.headline}
         <span className="mt-1 block text-aqua">{pitch.headlineAccent}</span>
       </h1>
       <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{pitch.sub}</p>
       <div className="mt-7 flex flex-wrap gap-3">
-        <a href="#contact" className="group inline-flex items-center gap-2 rounded-full bg-aqua px-6 py-3 font-medium text-deep transition hover:bg-mint">
-          Start a project <ArrowRight size={18} className="transition group-hover:translate-x-1" />
+        <a href="#contact" data-cursor="let's go" className="magnetic btn-shine group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-aqua px-6 py-3 font-medium text-deep shadow-[0_0_30px_-8px_rgba(60,196,220,.9)] transition hover:bg-mint">
+          <Roll>Start a project</Roll> <ArrowRight size={18} className="transition group-hover:translate-x-1" />
         </a>
-        <a href="#demos" className="inline-flex items-center gap-2 rounded-full border border-mint/25 bg-deep/60 px-6 py-3 font-medium text-ink backdrop-blur transition hover:border-aqua/60">
-          Watch demos
+        <a href="#demos" data-cursor="watch" className="magnetic inline-flex items-center gap-2 rounded-full border border-mint/25 bg-deep/60 px-6 py-3 font-medium text-ink backdrop-blur transition hover:border-aqua/60">
+          <Roll>Watch demos</Roll>
         </a>
       </div>
       <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] text-muted">
