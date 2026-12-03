@@ -92,20 +92,20 @@ export default function About() {
 
             <div className="relative z-10 aspect-[737/1031]" style={{ transform: reduced ? undefined : `translateY(${p * -24}px)` }}>
               {/* ice rim light */}
-              <div aria-hidden className="absolute -inset-6 rounded-t-full bg-[radial-gradient(closest-side,rgba(221,220,217,.22),transparent)] blur-2xl" />
+              <div aria-hidden className="absolute -inset-6 rounded-t-full bg-[radial-gradient(closest-side,rgba(255,179,122,.22),transparent)] blur-2xl" />
               <div className="relative h-full overflow-hidden rounded-t-full ring-1 ring-mint/25 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]">
                 <img src={asset('portrait.jpg')} alt="Portrait of Jethro Katigbak Mandalones in a barong" loading="lazy"
                   className="h-full w-full object-cover object-top saturate-[.85]"
                   style={{ transform: reduced ? undefined : `scale(${1.08 - Math.abs(p) * 0.06})` }} />
                 {/* petrol grade so the photo sits in the scene */}
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-deep via-deep/10 to-transparent mix-blend-multiply" />
-                <div aria-hidden className="absolute inset-0 bg-[#ABAAA7]/10 mix-blend-soft-light" />
+                <div aria-hidden className="absolute inset-0 bg-[#FF7A3D]/10 mix-blend-soft-light" />
               </div>
 
               {/* outlined copy of the word OVER the portrait: reads as if it wraps around you */}
               <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-t-full [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]">
                 <div className="absolute left-1/2 top-[34%] w-[260vw] -translate-x-1/2 -translate-y-1/2 lg:w-[200vw]">
-                  <p className="whitespace-nowrap font-display text-[30vw] font-bold leading-none tracking-[-.04em] text-transparent [-webkit-text-stroke:1.5px_rgba(243,242,239,.55)] lg:text-[17vw]"
+                  <p className="whitespace-nowrap font-display text-[30vw] font-bold leading-none tracking-[-.04em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,200,150,.55)] lg:text-[17vw]"
                     style={{ transform: `translateX(${drift}%)` }}>{WORD}{WORD}</p>
                 </div>
               </div>
@@ -186,7 +186,7 @@ export default function About() {
                 <span className="block truncate font-mono text-[10px] uppercase tracking-wider text-[#6E6D6A]">{m.note}</span>
               </span>
               {/* tape */}
-              <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[-4deg] rounded-sm bg-[#DDDCD9]/50 backdrop-blur-sm" />
+              <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[-4deg] rounded-sm bg-[#FFB37A]/50 backdrop-blur-sm" />
             </button>
           ))}
         </div>

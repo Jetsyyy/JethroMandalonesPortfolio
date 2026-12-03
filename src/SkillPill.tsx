@@ -43,7 +43,7 @@ function readable(hex: string) {
 
 export function brandColor(name: string) {
   const b = BRANDS[name]
-  return b ? readable(b.hex) : '#A8E8F4'
+  return b ? readable(b.hex) : '#FFB37A'
 }
 
 export function BrandIcon({ name, size = 15 }: { name: string; size?: number }) {

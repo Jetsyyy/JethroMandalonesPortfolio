@@ -18,9 +18,9 @@ export default function LightStreaks({ className = '' }: { className?: string })
     <svg className={`pointer-events-none ${className}`} viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden>
       <defs>
         <linearGradient id={`g${uid}`} x1="0" x2="1" y1="1" y2="0">
-          <stop offset="0" stopColor="#F3F2EF" stopOpacity="0" />
-          <stop offset=".25" stopColor="#F3F2EF" />
-          <stop offset=".55" stopColor="#C4C3C0" />
+          <stop offset="0" stopColor="#FFC896" stopOpacity="0" />
+          <stop offset=".25" stopColor="#FFC896" />
+          <stop offset=".55" stopColor="#FF9A5C" />
           <stop offset=".85" stopColor="#8F8E8B" />
           <stop offset="1" stopColor="#8F8E8B" stopOpacity="0" />
         </linearGradient>

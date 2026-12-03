@@ -156,11 +156,11 @@ export function Dock() {
       </a>
       <a href="#top" aria-label="Back to top" data-cursor="top" className="magnetic glass relative grid h-12 w-12 place-items-center !rounded-full text-mint transition hover:text-lime">
         <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" aria-hidden>
-          <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(221,220,217,.12)" strokeWidth="2" />
+          <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,179,122,.12)" strokeWidth="2" />
           <circle cx="24" cy="24" r="20" fill="none" stroke="url(#dock-g)" strokeWidth="2" strokeLinecap="round"
             strokeDasharray={C} strokeDashoffset={C * (1 - p)} />
           <defs>
-            <linearGradient id="dock-g" x1="0" x2="1"><stop offset="0" stopColor="#8F8E8B" /><stop offset="1" stopColor="#F3F2EF" /></linearGradient>
+            <linearGradient id="dock-g" x1="0" x2="1"><stop offset="0" stopColor="#8F8E8B" /><stop offset="1" stopColor="#FFC896" /></linearGradient>
           </defs>
         </svg>
         <ArrowUp size={18} />

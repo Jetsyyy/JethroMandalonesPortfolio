@@ -64,7 +64,7 @@ function Laptop({ progress, reduced }: { progress: MutableRefObject<number>; red
           {/* aqua logo on the lid back */}
           <mesh position={[0, -lidH - 0.001, -D / 2]} rotation={[Math.PI / 2, 0, 0]}>
             <circleGeometry args={[0.16, 40]} />
-            <meshStandardMaterial color="#ABAAA7" emissive="#ABAAA7" emissiveIntensity={0.6} />
+            <meshStandardMaterial color="#FF7A3D" emissive="#FF7A3D" emissiveIntensity={0.6} />
           </mesh>
           {/* screen */}
           <mesh position={[0, 0.006, -D / 2]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -83,7 +83,7 @@ function Puck() {
     <group position={[-3.55, 0, 1.25]}>
       <mesh position={[0, 0.11, 0]} castShadow>
         <cylinderGeometry args={[0.82, 0.86, 0.22, 64]} />
-        <meshStandardMaterial color="#93928F" roughness={0.55} />
+        <meshStandardMaterial color="#E8632A" roughness={0.55} />
       </mesh>
       <mesh position={[0, 0.221, 0]} rotation={[-Math.PI / 2, 0, -0.4]}>
         <circleGeometry args={[0.8, 64]} />
@@ -98,7 +98,7 @@ function Pencil() {
     <group position={[-3.1, 0.09, -1.9]} rotation={[0, 0.85, Math.PI / 2]}>
       <mesh castShadow>
         <cylinderGeometry args={[0.09, 0.09, 3.1, 6]} />
-        <meshStandardMaterial color="#DDDCD9" roughness={0.5} />
+        <meshStandardMaterial color="#FFB37A" roughness={0.5} />
       </mesh>
       <mesh position={[0, -1.72, 0]} castShadow>
         <coneGeometry args={[0.09, 0.34, 6]} />
@@ -180,13 +180,13 @@ export default function DeskScene({ progress, reduced, active }: Props) {
       <directionalLight position={[-5, 9, 4]} intensity={1.9} color="#F3F2EF" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004}>
         <orthographicCamera attach="shadow-camera" args={[-8, 8, 8, -8, 0.1, 30]} />
       </directionalLight>
-      <pointLight position={[3, 2.5, 2]} intensity={6} distance={9} color="#ABAAA7" />
+      <pointLight position={[3, 2.5, 2]} intensity={6} distance={9} color="#FF7A3D" />
 
       {/* studio reflections without loading an HDR file */}
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={2.2} position={[0, 6, -4]} scale={[10, 3, 1]} color="#F3F2EF" />
-        <Lightformer form="rect" intensity={1.4} position={[-6, 2, 2]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} color="#DDDCD9" />
-        <Lightformer form="ring" intensity={1.2} position={[5, 3, 3]} scale={2} color="#ABAAA7" />
+        <Lightformer form="rect" intensity={1.4} position={[-6, 2, 2]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} color="#FFB37A" />
+        <Lightformer form="ring" intensity={1.2} position={[5, 3, 3]} scale={2} color="#FF7A3D" />
       </Environment>
 
       <Rig progress={progress} reduced={reduced}>
@@ -196,7 +196,7 @@ export default function DeskScene({ progress, reduced, active }: Props) {
         <Pencil />
         <Phone />
         <ContactShadows position={[0, 0.005, 0]} scale={12} blur={2.4} far={2.5} opacity={0.55} color="#000000" />
-        {!reduced && <Sparkles count={40} scale={[12, 4, 8]} position={[0, 2, 0]} size={2.2} speed={0.25} color="#DDDCD9" opacity={0.5} />}
+        {!reduced && <Sparkles count={40} scale={[12, 4, 8]} position={[0, 2, 0]} size={2.2} speed={0.25} color="#FFB37A" opacity={0.5} />}
       </Rig>
     </Canvas>
   )

@@ -3,16 +3,16 @@
 React + Vite + TypeScript + Tailwind v4. Content: `src/data.ts`. Brand tokens: `@theme` in `src/index.css`.
 
 ## Brand identity (do not change without asking)
-Mood: **smoky ash monochrome**. Dusty gray, ash gray, black and cloudy smoke; immersive and cinematic. Jethro chose this on 2026-12-03, replacing the petrol + ice teal palette (which had replaced an earlier lime/emerald "green galaxy").
+Mood: **smoky ash + ember**. Black and dusty/ash gray base with cloudy smoke, lit by ember-orange light; immersive and cinematic. Jethro chose the gray/black base on 2026-12-03 and then asked for colour ("it looks dead"), picking ember orange. This replaced the petrol + ice teal palette (which had replaced an earlier lime/emerald "green galaxy").
 - Tokens in `src/index.css` @theme (names kept from older palettes, values are new):
   - `space` #0A0A0B soot black background · `deep` #111112 charcoal · `dark` #1C1C1E graphite surface
-  - `aqua` #B4B1AB ash (primary accent) · `mint` #D8D5CF pale ash · `ink` #ECEAE6 cloud text · `muted` #8E8B86 dusty gray
-  - `emerald` #C2BFB9 fog · `lime` #F4F2EE cloud white (brightest highlight, active states) · `cyan` #6E6B67 smoke
-- Hard-coded colours elsewhere (rgba() in classes, 3D scenes, canvas fx) were converted to matching ash grays; keep new ones neutral/slightly warm gray.
-- Atmosphere: `src/fx/Smoke.tsx` (WebGL domain-warped smoke that the cursor parts; also veils the 3D hero), `src/fx/Galaxy.tsx` (sparse dust motes, CSS fog banks, vignette; shooting stars off), LightStreaks, FlowDiagram, useSpotlight.
+  - `aqua` #FF7A3D ember orange (primary accent) · `mint` #FFB37A amber · `ink` #ECEAE6 cloud text · `muted` #8E8B86 dusty gray
+  - `emerald` #FF9A5C glow orange · `lime` #FFC896 warm light (brightest highlight, active states) · `cyan` #6E6B67 smoke gray
+- Hard-coded colours elsewhere (rgba() in classes, 3D scenes, canvas fx) follow the same split: surfaces/backgrounds in neutral ash grays, accents/glows in the ember tokens. Keep orange as light, not as large flat fills.
+- Atmosphere: `src/fx/Smoke.tsx` (WebGL domain-warped gray smoke lit by drifting ember light pockets and a cursor glow; also veils the 3D hero), `src/fx/Galaxy.tsx` (sparse dust motes, CSS fog banks, vignette; shooting stars off), LightStreaks, FlowDiagram, useSpotlight.
 - Gen Z layer (`src/fx/Cursor.tsx`, `src/fx/GenZ.tsx`, `src/fx/useInteractions.ts`): custom cursor + click sparks, film grain, draggable stickers on section headers, tape tickers, magnetic/rolling buttons, 3D card tilt, scramble eyebrows, status dock. Gen Z slang stays in stickers/tickers; main copy stays professional.
 - Translucent glass cards (`.glass`), Space Grotesk / Inter / JetBrains Mono, italic Instrument Serif accent words (`.accent`). For key-swapped animated words use `.accent-solid` + `.word-rise` (clip-path wipe): gradient text and transform/filter animations fail to paint in some renderers.
-- **No purple, no neon, no teal/blue accents.** Keep it monochrome, smoky and cinematic.
+- **No purple, no neon, no teal/blue accents.** Gray/black smoke with ember-orange light; cinematic.
 - Exception: skill pills (`src/SkillPill.tsx`) use each tool's **real brand colour and logo** (Jethro asked for this). Logos live in `src/brandIcons.ts` (copied from simple-icons, CC0); black marks render white; tools simple-icons lacks use a lucide symbol in their brand colour. Skills/specializations data: `techStack`, `specializations` in `src/data.ts`.
 
 ## Section order

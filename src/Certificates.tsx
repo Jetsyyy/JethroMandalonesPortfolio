@@ -55,7 +55,7 @@ function FlashCard({ c, i, onView }: { c: Certificate; i: number; onView: () => 
         style={{ transform: flipped ? 'rotateY(180deg)' : 'none' }}
       >
         {/* front: the certificate */}
-        <div className="absolute inset-0 overflow-hidden rounded-2xl bg-[#f3f6f8] shadow-[0_30px_60px_-30px_rgba(0,0,0,.9)] ring-1 ring-mint/15 transition duration-300 [backface-visibility:hidden] group-hover:ring-lime/50 group-hover:[box-shadow:0_30px_60px_-30px_rgba(0,0,0,.9),0_0_40px_-10px_rgba(243,242,239,.55)]">
+        <div className="absolute inset-0 overflow-hidden rounded-2xl bg-[#f3f6f8] shadow-[0_30px_60px_-30px_rgba(0,0,0,.9)] ring-1 ring-mint/15 transition duration-300 [backface-visibility:hidden] group-hover:ring-lime/50 group-hover:[box-shadow:0_30px_60px_-30px_rgba(0,0,0,.9),0_0_40px_-10px_rgba(255,200,150,.55)]">
           <img src={thumb(c.driveId, 1000)} alt={c.title} loading="lazy" className="h-full w-full object-cover text-transparent"
             onError={(e) => {
               // Google occasionally hiccups; retry once via the Drive thumbnail endpoint

@@ -275,16 +275,16 @@ export default function AvatarScene({ active, reduced, poke, pointer }: Props) {
     >
       <ambientLight intensity={0.35} />
       <directionalLight position={[2.5, 4, 5]} intensity={1.15} castShadow />
-      <pointLight position={[-3, 1, 2]} intensity={7} distance={8} color="#C4C3C0" />
-      <pointLight position={[3, -0.5, 1.5]} intensity={5} distance={8} color="#DDDCD9" />
+      <pointLight position={[-3, 1, 2]} intensity={7} distance={8} color="#FF9A5C" />
+      <pointLight position={[3, -0.5, 1.5]} intensity={5} distance={8} color="#FFB37A" />
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={2.2} position={[0, 4, 3]} scale={[6, 2, 1]} color="#ffffff" />
-        <Lightformer form="rect" intensity={1.4} position={[-4, 0, 1]} rotation-y={Math.PI / 2} scale={[4, 3, 1]} color="#C4C3C0" />
-        <Lightformer form="rect" intensity={1.2} position={[4, 1, 0]} rotation-y={-Math.PI / 2} scale={[4, 3, 1]} color="#DDDCD9" />
+        <Lightformer form="rect" intensity={1.4} position={[-4, 0, 1]} rotation-y={Math.PI / 2} scale={[4, 3, 1]} color="#FF9A5C" />
+        <Lightformer form="rect" intensity={1.2} position={[4, 1, 0]} rotation-y={-Math.PI / 2} scale={[4, 3, 1]} color="#FFB37A" />
       </Environment>
       <Avatar reduced={reduced} poke={poke} pointer={pointer} />
       <ContactShadows position={[0, -2.0, 0]} scale={5} blur={2.6} far={2} opacity={0.45} color="#000" />
-      {!reduced && <Sparkles count={24} scale={[5, 4, 3]} size={2} speed={0.3} color="#DDDCD9" opacity={0.5} />}
+      {!reduced && <Sparkles count={24} scale={[5, 4, 3]} size={2} speed={0.3} color="#FFB37A" opacity={0.5} />}
     </Canvas>
   )
 }

@@ -2,8 +2,8 @@ import * as THREE from 'three'
 
 const DEEP = '#1A1916'
 const DARK = '#272623'
-const AQUA = '#ABAAA7'
-const MINT = '#DDDCD9'
+const AQUA = '#FF7A3D'
+const MINT = '#FFB37A'
 
 function canvas(w: number, h: number) {
   const c = document.createElement('canvas')
@@ -27,30 +27,30 @@ export function matTexture() {
   g.fillRect(0, 0, W, H)
   // faint mottling so it doesn't look flat/CG
   for (let i = 0; i < 2600; i++) {
-    g.fillStyle = `rgba(221,220,217,${Math.random() * 0.025})`
+    g.fillStyle = `rgba(255,179,122,${Math.random() * 0.025})`
     g.fillRect(Math.random() * W, Math.random() * H, 2 + Math.random() * 3, 2 + Math.random() * 3)
   }
   const m = 90, cell = (W - m * 2) / 40
   for (let i = 0; i <= 40; i++) {
     const x = m + i * cell
-    g.strokeStyle = i % 5 === 0 ? 'rgba(171,170,167,.55)' : 'rgba(171,170,167,.18)'
+    g.strokeStyle = i % 5 === 0 ? 'rgba(255,122,61,.55)' : 'rgba(255,122,61,.18)'
     g.lineWidth = i % 5 === 0 ? 2.2 : 1.2
     g.beginPath(); g.moveTo(x, m); g.lineTo(x, H - m); g.stroke()
   }
   const rows = Math.round((H - m * 2) / cell)
   for (let j = 0; j <= rows; j++) {
     const y = m + j * cell
-    g.strokeStyle = j % 5 === 0 ? 'rgba(171,170,167,.55)' : 'rgba(171,170,167,.18)'
+    g.strokeStyle = j % 5 === 0 ? 'rgba(255,122,61,.55)' : 'rgba(255,122,61,.18)'
     g.lineWidth = j % 5 === 0 ? 2.2 : 1.2
     g.beginPath(); g.moveTo(m, y); g.lineTo(W - m, y); g.stroke()
   }
   // diagonal guides like a real mat
-  g.strokeStyle = 'rgba(221,220,217,.12)'
+  g.strokeStyle = 'rgba(255,179,122,.12)'
   g.lineWidth = 1.5
   g.beginPath(); g.moveTo(m, H - m); g.lineTo(m + (H - m * 2), m); g.stroke()
   g.beginPath(); g.moveTo(W - m, H - m); g.lineTo(W - m - (H - m * 2), m); g.stroke()
   // ruler numbers
-  g.fillStyle = 'rgba(221,220,217,.65)'
+  g.fillStyle = 'rgba(255,179,122,.65)'
   g.font = '500 26px "JetBrains Mono", monospace'
   g.textAlign = 'center'
   for (let i = 0; i <= 40; i += 5) {
@@ -59,7 +59,7 @@ export function matTexture() {
   }
   g.textAlign = 'left'
   g.font = '600 24px "JetBrains Mono", monospace'
-  g.fillStyle = 'rgba(221,220,217,.5)'
+  g.fillStyle = 'rgba(255,179,122,.5)'
   g.fillText('JM · BUILD / MEASURE / SHIP', m, H - 22)
   return toTexture(c, 16)
 }
@@ -91,7 +91,7 @@ export function screenTexture() {
     ;['#474643', '#474643', '#474643'].forEach((col, i) => {
       g.fillStyle = col; g.beginPath(); g.arc(36 + i * 30, 32, 9, 0, Math.PI * 2); g.fill()
     })
-    g.fillStyle = 'rgba(221,220,217,.7)'
+    g.fillStyle = 'rgba(255,179,122,.7)'
     g.font = '500 24px "JetBrains Mono", monospace'
     g.fillText('jethro.ts', 150, 41)
     // sidebar
@@ -135,7 +135,7 @@ export function keyboardTexture() {
       if (r === 4 && k > 4) break
       g.fillStyle = '#141310'
       g.beginPath(); g.roundRect(x, 20 + r * (kh + gap), w, kh, 9); g.fill()
-      g.strokeStyle = 'rgba(171,170,167,.18)'; g.lineWidth = 2; g.stroke()
+      g.strokeStyle = 'rgba(255,122,61,.18)'; g.lineWidth = 2; g.stroke()
       x += w + gap
     }
   })
@@ -178,7 +178,7 @@ export function phoneTexture() {
   ;['Ask your AI tutor', 'Practice set', 'Review notes', 'Progress'].forEach((t, i) => {
     g.fillStyle = DARK
     g.beginPath(); g.roundRect(28, 220 + i * 92, W - 56, 74, 18); g.fill()
-    g.fillStyle = i === 0 ? AQUA : 'rgba(221,220,217,.8)'
+    g.fillStyle = i === 0 ? AQUA : 'rgba(255,179,122,.8)'
     g.font = '500 24px "Inter", sans-serif'
     g.fillText(t, 52, 265 + i * 92)
   })

@@ -71,7 +71,7 @@ export default function Contact() {
     { label: 'Facebook', value: 'facebook.com/jethjeth.mandalones', href: profile.facebook, icon: <Svg d={FACEBOOK} /> },
   ]
 
-  const field = 'w-full rounded-2xl border border-mint/10 bg-space/60 px-4 py-3.5 text-ink placeholder:text-muted/60 outline-none transition focus:border-lime/50 focus:bg-space/80 focus:shadow-[0_0_0_4px_rgba(243,242,239,.06),0_0_24px_-8px_rgba(221,220,217,.5)]'
+  const field = 'w-full rounded-2xl border border-mint/10 bg-space/60 px-4 py-3.5 text-ink placeholder:text-muted/60 outline-none transition focus:border-lime/50 focus:bg-space/80 focus:shadow-[0_0_0_4px_rgba(255,200,150,.06),0_0_24px_-8px_rgba(255,179,122,.5)]'
   const label = 'mb-2 flex items-baseline gap-2 text-sm font-medium text-white'
   const num = 'font-mono text-[11px] text-aqua'
 
@@ -79,7 +79,7 @@ export default function Contact() {
     <section id="contact" className="relative overflow-hidden pb-28 pt-24 md:pt-32">
       {/* floating glass icons */}
       <div aria-hidden className="pointer-events-none absolute left-[4%] top-16 hidden md:block">
-        <div className="animate-float grid h-28 w-28 rotate-[-10deg] place-items-center rounded-[30px] border border-mint/15 bg-gradient-to-br from-aqua/30 to-dark/60 text-lime shadow-[0_30px_60px_-20px_rgba(171,170,167,.45)] backdrop-blur-xl">
+        <div className="animate-float grid h-28 w-28 rotate-[-10deg] place-items-center rounded-[30px] border border-mint/15 bg-gradient-to-br from-aqua/30 to-dark/60 text-lime shadow-[0_30px_60px_-20px_rgba(255,122,61,.45)] backdrop-blur-xl">
           <MessagesSquare size={44} />
         </div>
         <div className="animate-float absolute -bottom-6 -right-8 grid h-14 w-14 place-items-center rounded-full border border-mint/20 bg-cyan/40 text-white shadow-[0_0_30px_-4px_rgba(143,142,139,.8)] backdrop-blur" style={{ animationDelay: '1.4s' }}>
@@ -87,7 +87,7 @@ export default function Contact() {
         </div>
       </div>
       <div aria-hidden className="pointer-events-none absolute right-[5%] top-24 hidden md:block">
-        <div className="animate-float grid h-24 w-24 rotate-[12deg] place-items-center rounded-[28px] border border-mint/15 bg-gradient-to-br from-mint/25 to-dark/60 text-white shadow-[0_30px_60px_-20px_rgba(221,220,217,.4)] backdrop-blur-xl" style={{ animationDelay: '.7s' }}>
+        <div className="animate-float grid h-24 w-24 rotate-[12deg] place-items-center rounded-[28px] border border-mint/15 bg-gradient-to-br from-mint/25 to-dark/60 text-white shadow-[0_30px_60px_-20px_rgba(255,179,122,.4)] backdrop-blur-xl" style={{ animationDelay: '.7s' }}>
           <Send size={38} />
         </div>
       </div>
@@ -128,7 +128,7 @@ export default function Contact() {
                 return (
                   <button key={k} type="button" onClick={() => toggle(k)} aria-pressed={on}
                     className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm transition duration-300 ${on
-                      ? 'border-lime/60 bg-lime/15 text-white shadow-[0_0_20px_-6px_rgba(243,242,239,.7)]'
+                      ? 'border-lime/60 bg-lime/15 text-white shadow-[0_0_20px_-6px_rgba(255,200,150,.7)]'
                       : 'border-mint/15 text-muted hover:border-mint/40 hover:text-white'}`}>
                     {on && <Check size={14} className="text-lime" />}{k}
                   </button>
@@ -144,10 +144,10 @@ export default function Contact() {
           </label>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <button type="submit" className="btn-shine group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-lime px-6 py-3.5 font-semibold text-space shadow-[0_0_30px_-8px_rgba(243,242,239,.9)] transition hover:bg-mint">
+            <button type="submit" className="btn-shine group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-lime px-6 py-3.5 font-semibold text-space shadow-[0_0_30px_-8px_rgba(255,200,150,.9)] transition hover:bg-mint">
               Send via email <Send size={17} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
-            <button type="button" onClick={viaWhatsApp} className="inline-flex items-center gap-2 rounded-full border border-mint/25 px-6 py-3.5 font-medium text-ink transition hover:border-lime hover:text-white hover:shadow-[0_0_24px_-8px_rgba(221,220,217,.7)]">
+            <button type="button" onClick={viaWhatsApp} className="inline-flex items-center gap-2 rounded-full border border-mint/25 px-6 py-3.5 font-medium text-ink transition hover:border-lime hover:text-white hover:shadow-[0_0_24px_-8px_rgba(255,179,122,.7)]">
               <MessageCircle size={17} /> Send via WhatsApp
             </button>
           </div>
@@ -179,10 +179,10 @@ export default function Contact() {
               <li key={l.label}>
                 <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
                   className="group flex items-center gap-4 py-4 transition">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-mint/15 text-muted transition group-hover:border-lime/50 group-hover:text-lime group-hover:shadow-[0_0_20px_-6px_rgba(243,242,239,.8)]">{l.icon}</span>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-mint/15 text-muted transition group-hover:border-lime/50 group-hover:text-lime group-hover:shadow-[0_0_20px_-6px_rgba(255,200,150,.8)]">{l.icon}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-mono text-[10px] uppercase tracking-[.2em] text-muted">{l.label}</span>
-                    <span className="block truncate font-display text-lg text-white transition group-hover:[text-shadow:0_0_14px_rgba(221,220,217,.7)]">{l.value}</span>
+                    <span className="block truncate font-display text-lg text-white transition group-hover:[text-shadow:0_0_14px_rgba(255,179,122,.7)]">{l.value}</span>
                   </span>
                   <ArrowUpRight size={18} className="shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-lime" />
                 </a>
@@ -196,7 +196,7 @@ export default function Contact() {
           <ol className="relative space-y-6 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-px before:bg-gradient-to-b before:from-lime/70 before:via-aqua/40 before:to-transparent">
             {NEXT.map((s, i) => (
               <li key={s.t} className="group relative flex gap-4">
-                <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-lime/40 bg-space font-mono text-xs text-lime shadow-[0_0_18px_-4px_rgba(243,242,239,.6)] transition group-hover:bg-lime group-hover:text-space">
+                <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-lime/40 bg-space font-mono text-xs text-lime shadow-[0_0_18px_-4px_rgba(255,200,150,.6)] transition group-hover:bg-lime group-hover:text-space">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="pt-1.5">

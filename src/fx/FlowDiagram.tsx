@@ -39,14 +39,14 @@ export default function FlowDiagram() {
         aria-label="Project flow: your brief, then analysis and design, then build, then AI integration and analytics, then ship.">
         <defs>
           <linearGradient id="flow-line" x1="0" x2="1">
-            <stop offset="0" stopColor="#ABAAA7" stopOpacity=".5" />
-            <stop offset=".5" stopColor="#C4C3C0" stopOpacity=".8" />
-            <stop offset="1" stopColor="#F3F2EF" stopOpacity=".6" />
+            <stop offset="0" stopColor="#FF7A3D" stopOpacity=".5" />
+            <stop offset=".5" stopColor="#FF9A5C" stopOpacity=".8" />
+            <stop offset="1" stopColor="#FFC896" stopOpacity=".6" />
           </linearGradient>
           <radialGradient id="flow-core">
             <stop offset="0" stopColor="#FDFCF9" />
-            <stop offset=".45" stopColor="#F3F2EF" />
-            <stop offset="1" stopColor="#C4C3C0" />
+            <stop offset=".45" stopColor="#FFC896" />
+            <stop offset="1" stopColor="#FF9A5C" />
           </radialGradient>
           <filter id="flow-glow" x="-100%" y="-100%" width="300%" height="300%">
             <feGaussianBlur stdDeviation="14" />
@@ -59,7 +59,7 @@ export default function FlowDiagram() {
             <circle r="3.6" fill="#FDFCF9">
               <animateMotion dur={`${2.2 + (i % 3) * 0.35}s`} begin={`${(i * 0.37) % 2}s`} repeatCount="indefinite" path={d} />
             </circle>
-            <circle r="9" fill="#C4C3C0" opacity=".25">
+            <circle r="9" fill="#FF9A5C" opacity=".25">
               <animateMotion dur={`${2.2 + (i % 3) * 0.35}s`} begin={`${(i * 0.37) % 2}s`} repeatCount="indefinite" path={d} />
             </circle>
           </g>
@@ -67,19 +67,19 @@ export default function FlowDiagram() {
 
         {NODES.map((n) => (
           <g key={n.id} transform={`translate(${n.x - HALF} ${n.y - 34})`}>
-            <rect width={HALF * 2} height="68" rx="16" fill="#1B1A17" stroke="#DDDCD9" strokeOpacity=".18" />
-            <rect x="12" y="14" width="26" height="18" rx="5" fill="#ABAAA7" fillOpacity=".14" />
-            <text x="25" y="27" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#C4C3C0">{n.step}</text>
-            <text x="46" y="28" fontFamily="Space Grotesk, sans-serif" fontSize="15" fontWeight="600" fill="#F3F2EF">{n.title}</text>
+            <rect width={HALF * 2} height="68" rx="16" fill="#1B1A17" stroke="#FFB37A" strokeOpacity=".18" />
+            <rect x="12" y="14" width="26" height="18" rx="5" fill="#FF7A3D" fillOpacity=".14" />
+            <text x="25" y="27" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#FF9A5C">{n.step}</text>
+            <text x="46" y="28" fontFamily="Space Grotesk, sans-serif" fontSize="15" fontWeight="600" fill="#FFC896">{n.title}</text>
             <text x="14" y="52" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fill="#A4A3A0">{n.sub}</text>
           </g>
         ))}
 
         {/* glowing core: the build step */}
-        <circle cx={CENTER.x} cy={CENTER.y} r={CENTER.r + 6} fill="#F3F2EF" opacity=".35" filter="url(#flow-glow)">
+        <circle cx={CENTER.x} cy={CENTER.y} r={CENTER.r + 6} fill="#FFC896" opacity=".35" filter="url(#flow-glow)">
           <animate attributeName="opacity" values=".25;.55;.25" dur="3s" repeatCount="indefinite" />
         </circle>
-        <circle cx={CENTER.x} cy={CENTER.y} r={CENTER.r + 14} fill="none" stroke="#F3F2EF" strokeOpacity=".25">
+        <circle cx={CENTER.x} cy={CENTER.y} r={CENTER.r + 14} fill="none" stroke="#FFC896" strokeOpacity=".25">
           <animate attributeName="r" values={`${CENTER.r + 6};${CENTER.r + 22};${CENTER.r + 6}`} dur="3s" repeatCount="indefinite" />
           <animate attributeName="stroke-opacity" values=".4;0;.4" dur="3s" repeatCount="indefinite" />
         </circle>

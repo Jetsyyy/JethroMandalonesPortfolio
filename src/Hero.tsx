@@ -34,7 +34,7 @@ function Pitch() {
       </h1>
       <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{pitch.sub}</p>
       <div className="mt-7 flex flex-wrap gap-3">
-        <a href="#contact" data-cursor="let's go" className="magnetic btn-shine group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-aqua px-6 py-3 font-medium text-deep shadow-[0_0_30px_-8px_rgba(171,170,167,.9)] transition hover:bg-mint">
+        <a href="#contact" data-cursor="let's go" className="magnetic btn-shine group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-aqua px-6 py-3 font-medium text-deep shadow-[0_0_30px_-8px_rgba(255,122,61,.9)] transition hover:bg-mint">
           <Roll>Start a project</Roll> <ArrowRight size={18} className="transition group-hover:translate-x-1" />
         </a>
         <a href="#demos" data-cursor="watch" className="magnetic inline-flex items-center gap-2 rounded-full border border-mint/25 bg-deep/60 px-6 py-3 font-medium text-ink backdrop-blur transition hover:border-aqua/60">

@@ -5,7 +5,7 @@ import Smoke from './Smoke'
  * Fixed "green galaxy" backdrop: twinkling starfield with scroll parallax,
  * occasional shooting stars, and slow-drifting aurora nebula clouds.
  */
-const STAR_COLORS = ['255,255,255', '221,220,217', '196,195,192', '143,142,139', '243,242,239']
+const STAR_COLORS = ['255,255,255', '255,179,122', '255,154,92', '143,142,139', '255,200,150']
 
 type Star = { x: number; y: number; r: number; depth: number; phase: number; speed: number; c: string }
 type Meteor = { x: number; y: number; vx: number; vy: number; life: number; max: number }
@@ -85,7 +85,7 @@ export default function Galaxy() {
           const fade = 1 - m.life / m.max
           const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14)
           g.addColorStop(0, `rgba(248,247,244,${fade})`)
-          g.addColorStop(0.3, `rgba(196,195,192,${fade * 0.6})`)
+          g.addColorStop(0.3, `rgba(255,154,92,${fade * 0.6})`)
           g.addColorStop(1, 'rgba(143,142,139,0)')
           ctx.strokeStyle = g
           ctx.lineWidth = 1.6
@@ -119,10 +119,10 @@ export default function Galaxy() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
       {/* aurora nebula clouds */}
-      <div className="nebula absolute -left-[15vw] top-[5vh] h-[55vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(196,195,192,.16),transparent)] blur-3xl [animation:drift-a_26s_ease-in-out_infinite]" />
+      <div className="nebula absolute -left-[15vw] top-[5vh] h-[55vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,154,92,.16),transparent)] blur-3xl [animation:drift-a_26s_ease-in-out_infinite]" />
       <div className="nebula absolute -right-[10vw] top-[35vh] h-[60vh] w-[55vw] rounded-full bg-[radial-gradient(closest-side,rgba(143,142,139,.13),transparent)] blur-3xl [animation:drift-b_32s_ease-in-out_infinite]" />
-      <div className="nebula absolute bottom-[-10vh] left-[20vw] h-[45vh] w-[50vw] rounded-full bg-[radial-gradient(closest-side,rgba(243,242,239,.07),transparent)] blur-3xl [animation:drift-a_38s_ease-in-out_infinite_reverse]" />
-      <div className="nebula absolute left-[35vw] top-[-15vh] h-[40vh] w-[40vw] rounded-full bg-[radial-gradient(closest-side,rgba(171,170,167,.14),transparent)] blur-3xl [animation:drift-b_30s_ease-in-out_infinite]" />
+      <div className="nebula absolute bottom-[-10vh] left-[20vw] h-[45vh] w-[50vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,200,150,.07),transparent)] blur-3xl [animation:drift-a_38s_ease-in-out_infinite_reverse]" />
+      <div className="nebula absolute left-[35vw] top-[-15vh] h-[40vh] w-[40vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,122,61,.14),transparent)] blur-3xl [animation:drift-b_30s_ease-in-out_infinite]" />
       {/* smoky base: petrol-to-steel atmosphere like a misty ocean at night */}
       <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(81,80,77,.35),transparent_60%),radial-gradient(90%_60%_at_50%_110%,rgba(146,145,142,.22),transparent_70%)]" />
       <Smoke className="absolute inset-0" />

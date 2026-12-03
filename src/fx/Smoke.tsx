@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Full-screen drifting smoke (domain-warped fbm noise) in ash/cloud tones.
+ * Full-screen drifting smoke (domain-warped fbm noise) in ash tones, lit from inside by ember-orange light.
  * Renders at reduced resolution for speed, swirls gently around the cursor, scrolls with the page,
  * pauses when the tab is hidden, and draws one still frame for reduced-motion users.
  * Returns nothing visible if WebGL is unavailable (the CSS fog in Galaxy still shows).
@@ -29,8 +29,15 @@ void main(){
   float smoke = smoothstep(.28, 1.0, f*f*2.1 + .3*length(q));
   smoke *= .55 + .45*smoothstep(1.05, .1, abs(uv.y - .45));  // denser through the middle band
   smoke *= .75 + .25*uv.y;                                    // cloud ceiling a bit brighter
-  vec3 ash = mix(vec3(.16,.155,.15), vec3(.78,.76,.73), smoke);
-  gl_FragColor = vec4(ash, smoke * .78);
+  vec3 ash = mix(vec3(.16,.155,.15), vec3(.62,.6,.58), smoke);
+  // ember light glowing inside the smoke: two slow-moving light pockets + one that follows the cursor
+  vec2 l1 = vec2(-.75 + .25*sin(t*.07), -.35 + .15*cos(t*.05));
+  vec2 l2 = vec2(.8 + .2*cos(t*.06), .3 + .2*sin(t*.08));
+  float glow = .7*exp(-dot(p-l1, p-l1)*2.2) + .7*exp(-dot(p-l2, p-l2)*2.8) + .55*exp(-d*d*5.);
+  float lit = glow * (.35 + smoke) * (.6 + .4*fbm(p*3. - tt*2.));   // light catches the denser smoke
+  vec3 ember = mix(vec3(.85, .3, .08), vec3(.95, .6, .36), smoke);
+  vec3 col = mix(ash, ember, clamp(lit, 0., .7));
+  gl_FragColor = vec4(col, clamp(smoke * .66 + lit * .25, 0., .85));
 }`
 
 export default function Smoke({ className = '' }: { className?: string }) {
