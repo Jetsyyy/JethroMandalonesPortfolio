@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { motion } from './motion'
 
 /**
  * Full-screen drifting smoke (domain-warped fbm noise) in ash tones, lit from inside by ember-orange light.
@@ -9,7 +10,7 @@ import { useEffect, useRef } from 'react'
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`
 
 const FRAG = `precision mediump float;
-uniform vec2 res; uniform float t; uniform vec2 mouse; uniform float scroll;
+uniform vec2 res; uniform float t; uniform vec2 mouse; uniform float scroll; uniform float flow; uniform float vel; uniform float stir;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
   return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
@@ -22,7 +23,11 @@ void main(){
   vec2 m = (mouse - .5*res) / res.y; m.y -= scroll;
   float d = length(p - m);
   p += (p - m) * .18 * exp(-d*d*6.);               // the cursor parts the smoke
-  float tt = t * .035;
+  float sw = stir * exp(-d*d*5.);                   // ...and swirls it when it moves fast
+  vec2 o = p - m; float cs = cos(sw), sn = sin(sw);
+  p = m + vec2(cs*o.x - sn*o.y, sn*o.x + cs*o.y);
+  p.y /= 1. + .35*vel;                              // smoke stretches with scroll speed
+  float tt = t * .05 + flow;
   vec2 q = vec2(fbm(p*1.4 + vec2(tt, -tt*.6)), fbm(p*1.4 + vec2(-tt*.8, tt) + 5.2));
   vec2 r = vec2(fbm(p*1.8 + 3.*q + vec2(1.7, 9.2) + tt*.9), fbm(p*1.8 + 3.*q + vec2(8.3, 2.8) - tt*.7));
   float f = fbm(p*1.6 + 3.2*r);
@@ -33,7 +38,7 @@ void main(){
   // ember light glowing inside the smoke: two slow-moving light pockets + one that follows the cursor
   vec2 l1 = vec2(-.75 + .25*sin(t*.07), -.35 + .15*cos(t*.05));
   vec2 l2 = vec2(.8 + .2*cos(t*.06), .3 + .2*sin(t*.08));
-  float glow = .7*exp(-dot(p-l1, p-l1)*2.2) + .7*exp(-dot(p-l2, p-l2)*2.8) + .55*exp(-d*d*5.);
+  float glow = (1. + vel*.9) * .7*exp(-dot(p-l1, p-l1)*2.2) + .7*exp(-dot(p-l2, p-l2)*2.8) + .55*exp(-d*d*5.);
   float lit = glow * (.35 + smoke) * (.6 + .4*fbm(p*3. - tt*2.));   // light catches the denser smoke
   vec3 ember = mix(vec3(.85, .3, .08), vec3(.95, .6, .36), smoke);
   vec3 col = mix(ash, ember, clamp(lit, 0., .7));
@@ -68,7 +73,7 @@ export default function Smoke({ className = '' }: { className?: string }) {
     gl.enable(gl.BLEND)
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
     const u = (k: string) => gl.getUniformLocation(prog, k)
-    const uRes = u('res'), uT = u('t'), uMouse = u('mouse'), uScroll = u('scroll')
+    const uRes = u('res'), uT = u('t'), uMouse = u('mouse'), uScroll = u('scroll'), uFlow = u('flow'), uVel = u('vel'), uStir = u('stir')
 
     // render small and let CSS upscale: smoke is soft anyway
     const SCALE = window.innerWidth < 700 ? 0.35 : 0.45
@@ -84,14 +89,21 @@ export default function Smoke({ className = '' }: { className?: string }) {
     let mx = w / 2, my = h / 2, tx = mx, ty = my
     const onMove = (e: PointerEvent) => { tx = e.clientX * SCALE; ty = (window.innerHeight - e.clientY) * SCALE }
 
-    let raf = 0
+    let raf = 0, flow = 0, stir = 0
     const start = performance.now()
     const frame = (now: number) => {
+      const pmx = mx, pmy = my
       mx += (tx - mx) * 0.05; my += (ty - my) * 0.05
+      const mv = Math.hypot(mx - pmx, my - pmy) / Math.max(1, h)       // cursor speed (screen heights/frame)
+      stir += (Math.min(1.6, mv * 60) - stir) * 0.06
+      flow += motion.v * 0.0009                                          // scrolling churns the smoke along
       gl.uniform2f(uRes, w, h)
       gl.uniform1f(uT, reduced ? 20 : (now - start) / 1000)
       gl.uniform2f(uMouse, mx, my)
       gl.uniform1f(uScroll, window.scrollY / window.innerHeight * 0.18)
+      gl.uniform1f(uFlow, flow)
+      gl.uniform1f(uVel, motion.speed)
+      gl.uniform1f(uStir, reduced ? 0 : stir)
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
       if (!reduced) raf = requestAnimationFrame(frame)

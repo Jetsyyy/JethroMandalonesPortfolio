@@ -32,7 +32,7 @@ function Lightbox({ src, title, onClose }: { src: string; title: string; onClose
     return () => document.removeEventListener('keydown', k)
   }, [onClose])
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={title} onClick={onClose}
+    <div role="dialog" data-lenis-prevent aria-modal="true" aria-label={title} onClick={onClose}
       className="panel-in fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-space/95 p-4 backdrop-blur-md">
       <button onClick={onClose} aria-label="Close photo" className="absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full border border-mint/25 text-mint hover:border-lime hover:text-lime sm:right-8 sm:top-8"><X size={20} /></button>
       <img src={src} alt={title} className="max-h-[80vh] max-w-full rounded-2xl ring-1 ring-mint/20" onClick={(e) => e.stopPropagation()} />

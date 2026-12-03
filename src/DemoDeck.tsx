@@ -124,7 +124,7 @@ function VideoModal({ d, onClose }: { d: Demo; onClose: () => void }) {
   }, [onClose])
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={`${d.title} demo video`}
+    <div role="dialog" data-lenis-prevent aria-modal="true" aria-label={`${d.title} demo video`}
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-deep/90 p-4 backdrop-blur-md panel-in"
       onClick={onClose}>
       <div className="mb-4 flex w-full max-w-5xl items-center justify-between gap-4" onClick={(e) => e.stopPropagation()}>

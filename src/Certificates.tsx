@@ -17,7 +17,7 @@ function CertModal({ c, onClose }: { c: Certificate; onClose: () => void }) {
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
   }, [onClose])
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={c.title} onClick={onClose}
+    <div role="dialog" data-lenis-prevent aria-modal="true" aria-label={c.title} onClick={onClose}
       className="panel-in fixed inset-0 z-[100] flex flex-col items-center justify-center bg-space/90 p-4 backdrop-blur-md">
       <div className="mb-4 flex w-full max-w-5xl items-center justify-between gap-4" onClick={(e) => e.stopPropagation()}>
         <div>

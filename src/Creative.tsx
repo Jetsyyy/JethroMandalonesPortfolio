@@ -91,7 +91,7 @@ function CaseStudy({ list, index, origin, onClose, onStep }: {
   }, [onClose, onStep])
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={`${w.title} case study`} className="fixed inset-0 z-[100] overflow-y-auto bg-space/95 backdrop-blur-md">
+    <div role="dialog" data-lenis-prevent aria-modal="true" aria-label={`${w.title} case study`} className="fixed inset-0 z-[100] overflow-y-auto bg-space/95 backdrop-blur-md">
       <div className="pointer-events-none absolute left-1/3 top-1/2 h-[60vh] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,154,92,.16),transparent)] blur-2xl" />
       <div className="relative mx-auto grid min-h-full max-w-7xl items-center gap-8 px-4 py-20 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
         <button onClick={onClose} aria-label="Close case study" className="fixed right-4 top-4 z-10 grid h-12 w-12 place-items-center rounded-full border border-mint/25 bg-space/80 text-mint transition hover:rotate-90 hover:border-lime hover:text-lime sm:right-8 sm:top-8">

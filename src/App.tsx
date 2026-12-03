@@ -15,6 +15,7 @@ import FlowDiagram from './fx/FlowDiagram'
 import useSpotlight from './fx/useSpotlight'
 import useInteractions from './fx/useInteractions'
 import Cursor from './fx/Cursor'
+import { useSmoothScroll } from './fx/motion'
 import { Dock, Roll, Scramble, Sticker, Ticker } from './fx/GenZ'
 import Hero from './Hero'
 import About from './About'
@@ -594,6 +595,7 @@ export default function App() {
   useReveal()
   useSpotlight()
   useInteractions()
+  useSmoothScroll()
   return (
     <>
       <Navbar />
