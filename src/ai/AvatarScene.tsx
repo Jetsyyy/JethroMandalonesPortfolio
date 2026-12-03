@@ -131,7 +131,7 @@ function Avatar({ reduced, poke, pointer }: Omit<Props, 'active'>) {
   const lastPoke = useRef(0)
 
   const skin = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#e6b99f', roughness: 0.6, sheen: 0.25, sheenColor: new THREE.Color('#ffcfc2') }), [])
-  const hairMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#0f1012', roughness: 0.42, sheen: 1, sheenColor: new THREE.Color('#5a6470'), side: THREE.DoubleSide }), [])
+  const hairMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#0f1012', roughness: 0.42, sheen: 1, sheenColor: new THREE.Color('#656461'), side: THREE.DoubleSide }), [])
   const barongMap = useMemo(barongTexture, [])
   // sheer organza: soft sheen + slight translucency
   const barong = useMemo(() => new THREE.MeshPhysicalMaterial({ map: barongMap, roughness: 0.45, sheen: 0.5, sheenRoughness: 0.4, sheenColor: new THREE.Color('#ffe6d2'), clearcoat: 0.12, clearcoatRoughness: 0.5, transparent: true, opacity: 0.97 }), [barongMap])
@@ -275,16 +275,16 @@ export default function AvatarScene({ active, reduced, poke, pointer }: Props) {
     >
       <ambientLight intensity={0.35} />
       <directionalLight position={[2.5, 4, 5]} intensity={1.15} castShadow />
-      <pointLight position={[-3, 1, 2]} intensity={7} distance={8} color="#6FD6EA" />
-      <pointLight position={[3, -0.5, 1.5]} intensity={5} distance={8} color="#A8E8F4" />
+      <pointLight position={[-3, 1, 2]} intensity={7} distance={8} color="#C4C3C0" />
+      <pointLight position={[3, -0.5, 1.5]} intensity={5} distance={8} color="#DDDCD9" />
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={2.2} position={[0, 4, 3]} scale={[6, 2, 1]} color="#ffffff" />
-        <Lightformer form="rect" intensity={1.4} position={[-4, 0, 1]} rotation-y={Math.PI / 2} scale={[4, 3, 1]} color="#6FD6EA" />
-        <Lightformer form="rect" intensity={1.2} position={[4, 1, 0]} rotation-y={-Math.PI / 2} scale={[4, 3, 1]} color="#A8E8F4" />
+        <Lightformer form="rect" intensity={1.4} position={[-4, 0, 1]} rotation-y={Math.PI / 2} scale={[4, 3, 1]} color="#C4C3C0" />
+        <Lightformer form="rect" intensity={1.2} position={[4, 1, 0]} rotation-y={-Math.PI / 2} scale={[4, 3, 1]} color="#DDDCD9" />
       </Environment>
       <Avatar reduced={reduced} poke={poke} pointer={pointer} />
       <ContactShadows position={[0, -2.0, 0]} scale={5} blur={2.6} far={2} opacity={0.45} color="#000" />
-      {!reduced && <Sparkles count={24} scale={[5, 4, 3]} size={2} speed={0.3} color="#A8E8F4" opacity={0.5} />}
+      {!reduced && <Sparkles count={24} scale={[5, 4, 3]} size={2} speed={0.3} color="#DDDCD9" opacity={0.5} />}
     </Canvas>
   )
 }

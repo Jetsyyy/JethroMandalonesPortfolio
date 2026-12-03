@@ -151,22 +151,22 @@ function Navbar() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? 'py-2' : 'py-4'}`}>
-      <nav className={`relative mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 ${scrolled ? 'glass !rounded-2xl mx-3 sm:mx-auto py-2.5 shadow-[0_10px_40px_-12px_rgba(0,0,0,.6),0_0_0_1px_rgba(168,232,244,.06)]' : ''}`}>
+      <nav className={`relative mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 ${scrolled ? 'glass !rounded-2xl mx-3 sm:mx-auto py-2.5 shadow-[0_10px_40px_-12px_rgba(0,0,0,.6),0_0_0_1px_rgba(221,220,217,.06)]' : ''}`}>
         <a href="#top" className="group flex items-center gap-2.5" aria-label="Home">
           <Logo />
-          <span className="hidden font-display font-semibold text-white transition group-hover:[text-shadow:0_0_14px_rgba(168,232,244,.7)] sm:inline">Jethro M.</span>
+          <span className="hidden font-display font-semibold text-white transition group-hover:[text-shadow:0_0_14px_rgba(221,220,217,.7)] sm:inline">Jethro M.</span>
         </a>
 
         <ul ref={listRef} className="relative hidden items-center gap-0.5 xl:flex">
           {/* sliding glow pill under the section you're in */}
-          <span aria-hidden className="pointer-events-none absolute top-1/2 h-9 -translate-y-1/2 rounded-full border border-lime/40 bg-gradient-to-b from-lime/15 to-aqua/5 shadow-[0_0_22px_-2px_rgba(214,247,255,.45),inset_0_1px_0_rgba(255,255,255,.12)] transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]"
+          <span aria-hidden className="pointer-events-none absolute top-1/2 h-9 -translate-y-1/2 rounded-full border border-lime/40 bg-gradient-to-b from-lime/15 to-aqua/5 shadow-[0_0_22px_-2px_rgba(243,242,239,.45),inset_0_1px_0_rgba(255,255,255,.12)] transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]"
             style={{ left: pill.left, width: pill.width, opacity: pill.show ? 1 : 0 }} />
           {NAV.map((n) => {
             const on = active === n.id
             return (
               <li key={n.id} className="relative">
                 <a ref={(el) => { linkRefs.current[n.id] = el }} href={`#${n.id}`} aria-current={on ? 'true' : undefined}
-                  className={`relative block rounded-full px-3 py-2 text-sm transition duration-300 ${on ? 'text-white [text-shadow:0_0_12px_rgba(214,247,255,.8)]' : 'text-muted hover:text-white hover:[text-shadow:0_0_12px_rgba(168,232,244,.75)]'}`}>
+                  className={`relative block rounded-full px-3 py-2 text-sm transition duration-300 ${on ? 'text-white [text-shadow:0_0_12px_rgba(243,242,239,.8)]' : 'text-muted hover:text-white hover:[text-shadow:0_0_12px_rgba(221,220,217,.75)]'}`}>
                   {n.label}
                 </a>
               </li>
@@ -175,10 +175,10 @@ function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a href="#contact" data-cursor="hire" className="magnetic btn-shine relative hidden items-center gap-1.5 overflow-hidden rounded-full bg-aqua px-4 py-2 text-sm font-medium text-deep shadow-[0_0_24px_-6px_rgba(60,196,220,.8)] transition hover:bg-mint hover:shadow-[0_0_32px_-4px_rgba(168,232,244,.95)] sm:inline-flex">
+          <a href="#contact" data-cursor="hire" className="magnetic btn-shine relative hidden items-center gap-1.5 overflow-hidden rounded-full bg-aqua px-4 py-2 text-sm font-medium text-deep shadow-[0_0_24px_-6px_rgba(171,170,167,.8)] transition hover:bg-mint hover:shadow-[0_0_32px_-4px_rgba(221,220,217,.95)] sm:inline-flex">
             <Roll>Hire me</Roll> <ArrowRight size={15} />
           </a>
-          <button onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-lg text-mint transition hover:[filter:drop-shadow(0_0_8px_rgba(168,232,244,.8))] xl:hidden" aria-label="Toggle menu" aria-expanded={open}>
+          <button onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-lg text-mint transition hover:[filter:drop-shadow(0_0_8px_rgba(221,220,217,.8))] xl:hidden" aria-label="Toggle menu" aria-expanded={open}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
@@ -186,7 +186,7 @@ function Navbar() {
         {/* page scroll progress, glowing along the bottom edge */}
         {scrolled && (
           <span aria-hidden className="pointer-events-none absolute inset-x-4 -bottom-px h-px overflow-hidden rounded-full">
-            <span className="block h-full origin-left bg-gradient-to-r from-cyan via-aqua to-lime shadow-[0_0_10px_1px_rgba(168,232,244,.8)]"
+            <span className="block h-full origin-left bg-gradient-to-r from-cyan via-aqua to-lime shadow-[0_0_10px_1px_rgba(221,220,217,.8)]"
               style={{ transform: `scaleX(${progress})` }} />
           </span>
         )}
@@ -196,7 +196,7 @@ function Navbar() {
           {[...NAV, { id: 'contact', label: 'Hire me' }].map((n) => (
             <li key={n.id}>
               <a href={`#${n.id}`} onClick={() => setOpen(false)}
-                className={`flex items-center gap-3 rounded-lg px-4 py-3 transition ${active === n.id ? 'bg-aqua/10 text-white [text-shadow:0_0_12px_rgba(214,247,255,.7)]' : 'text-muted hover:bg-aqua/10 hover:text-mint'}`}>
+                className={`flex items-center gap-3 rounded-lg px-4 py-3 transition ${active === n.id ? 'bg-aqua/10 text-white [text-shadow:0_0_12px_rgba(243,242,239,.7)]' : 'text-muted hover:bg-aqua/10 hover:text-mint'}`}>
                 <span className={`h-1.5 w-1.5 rounded-full transition ${active === n.id ? 'bg-lime shadow-[0_0_8px] shadow-lime' : 'bg-mint/20'}`} />
                 {n.label}
               </a>
@@ -358,7 +358,7 @@ function Stack() {
 function Experience() {
   return (
     <Section id="experience" eyebrow="Professional experience" title={<>Where I've <span className="accent">worked.</span></>} sticker={<Sticker tone="aqua" rotate={-5}>486 hrs of OJT ✓</Sticker>}>
-      <ol className="relative ml-3 border-l border-transparent [border-image:linear-gradient(to_bottom,#D6F7FF,#6FD6EA_40%,#4C9BC4_80%,transparent)_1]">
+      <ol className="relative ml-3 border-l border-transparent [border-image:linear-gradient(to_bottom,#F3F2EF,#6FD6EA_40%,#4C9BC4_80%,transparent)_1]">
         {experience.map((e) => (
           <li key={e.role + e.org} className="reveal relative mb-8 pl-8 last:mb-0">
             <span className="absolute -left-[7px] top-7 h-3.5 w-3.5 rounded-full border-2 border-emerald bg-space shadow-[0_0_14px_2px] shadow-emerald/60" />
@@ -496,7 +496,7 @@ function Projects() {
               role="tab"
               aria-selected={n === active}
               onClick={() => setActive(n)}
-              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${n === active ? 'bg-aqua font-medium text-deep shadow-[0_0_24px_-6px_rgba(60,196,220,.9)]' : 'text-muted hover:text-mint'}`}
+              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${n === active ? 'bg-aqua font-medium text-deep shadow-[0_0_24px_-6px_rgba(171,170,167,.9)]' : 'text-muted hover:text-mint'}`}
             >
               {pr.title.replace(' Products Inc.', '')}
             </button>

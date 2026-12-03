@@ -92,13 +92,13 @@ function CaseStudy({ list, index, origin, onClose, onStep }: {
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`${w.title} case study`} className="fixed inset-0 z-[100] overflow-y-auto bg-space/95 backdrop-blur-md">
-      <div className="pointer-events-none absolute left-1/3 top-1/2 h-[60vh] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(111,214,234,.16),transparent)] blur-2xl" />
+      <div className="pointer-events-none absolute left-1/3 top-1/2 h-[60vh] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(196,195,192,.16),transparent)] blur-2xl" />
       <div className="relative mx-auto grid min-h-full max-w-7xl items-center gap-8 px-4 py-20 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
         <button onClick={onClose} aria-label="Close case study" className="fixed right-4 top-4 z-10 grid h-12 w-12 place-items-center rounded-full border border-mint/25 bg-space/80 text-mint transition hover:rotate-90 hover:border-lime hover:text-lime sm:right-8 sm:top-8">
           <X size={20} />
         </button>
 
-        <div ref={art} className={`relative overflow-hidden rounded-[28px] bg-dark shadow-[0_40px_120px_-30px_rgba(111,214,234,.45)] ring-1 ring-emerald/30 ${w.ratio === 'post' ? 'mx-auto aspect-[4/5] w-full max-w-[520px]' : 'aspect-video w-full'}`}>
+        <div ref={art} className={`relative overflow-hidden rounded-[28px] bg-dark shadow-[0_40px_120px_-30px_rgba(196,195,192,.45)] ring-1 ring-emerald/30 ${w.ratio === 'post' ? 'mx-auto aspect-[4/5] w-full max-w-[520px]' : 'aspect-video w-full'}`}>
           {w.group === 'Video' && flown ? (
             <iframe src={`https://drive.google.com/file/d/${w.driveId}/preview`} title={w.title} allow="autoplay; fullscreen" allowFullScreen className="h-full w-full" />
           ) : (
@@ -152,7 +152,7 @@ function Column({ items, dir, dur, onOpen, near }: { items: Item[]; dir: 'up' | 
         {loop.map(({ w, i }, n) => (
           <button key={`${w.driveId}-${n}`} aria-hidden={n >= items.length} tabIndex={n >= items.length ? -1 : 0}
             onClick={(e) => onOpen(i, e.currentTarget)} aria-label={`Open ${w.title}`}
-            className={`group relative block w-full shrink-0 overflow-hidden rounded-xl bg-dark ring-1 ring-mint/10 transition duration-300 hover:ring-lime/70 hover:[box-shadow:0_0_30px_-6px_rgba(214,247,255,.7)] ${w.ratio === 'wide' ? 'aspect-video' : 'aspect-[4/5]'}`}>
+            className={`group relative block w-full shrink-0 overflow-hidden rounded-xl bg-dark ring-1 ring-mint/10 transition duration-300 hover:ring-lime/70 hover:[box-shadow:0_0_30px_-6px_rgba(243,242,239,.7)] ${w.ratio === 'wide' ? 'aspect-video' : 'aspect-[4/5]'}`}>
             <img src={near ? thumb(w.driveId, 500) : undefined} alt="" draggable={false}
               onError={retryImg(w.driveId, 500)}
               className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -256,14 +256,14 @@ export function CreativeWall() {
       </>}
 
       {/* fog: edges + top/bottom fade so the walls dissolve into the scene */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_30%_50%_at_50%_50%,rgba(3,18,26,.94)_45%,rgba(3,18,26,.35)_78%,transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_30%_50%_at_50%_50%,rgba(17,16,13,.94)_45%,rgba(17,16,13,.35)_78%,transparent)]" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-space to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-space to-transparent" />
 
       {/* the still centre */}
       <div className="relative z-10 mx-auto flex h-full max-w-xl flex-col items-center justify-center px-6 text-center">
         <span className="relative">
-          <span aria-hidden className="absolute -inset-2 rounded-full bg-[radial-gradient(closest-side,rgba(168,232,244,.35),transparent)] blur-md" />
+          <span aria-hidden className="absolute -inset-2 rounded-full bg-[radial-gradient(closest-side,rgba(221,220,217,.35),transparent)] blur-md" />
           <img src={`${import.meta.env.BASE_URL}about/portrait.jpg`} alt="Jethro Mandalones" className="relative h-20 w-20 rounded-full object-cover object-top ring-2 ring-lime/50" />
         </span>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
@@ -281,7 +281,7 @@ export function CreativeWall() {
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <button onClick={() => setOpen({ i: 0, origin: null })}
-            className="btn-shine relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-lime px-6 py-3 font-semibold text-space shadow-[0_0_30px_-8px_rgba(214,247,255,.9)] transition hover:bg-mint">
+            className="btn-shine relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-lime px-6 py-3 font-semibold text-space shadow-[0_0_30px_-8px_rgba(243,242,239,.9)] transition hover:bg-mint">
             <Play size={15} className="fill-current" /> See the work
           </button>
           <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-mint/25 bg-space/60 px-6 py-3 text-ink backdrop-blur transition hover:border-lime hover:text-white">
