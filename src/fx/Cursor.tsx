@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
  * reduced-motion users.
  */
 type Spark = { x: number; y: number; a: number; born: number; len: number; c: string }
-const SPARK_COLORS = ['214,247,255', '168,232,244', '60,196,220', '111,214,234']
+const SPARK_COLORS = ['255,200,150', '255,179,122', '255,122,61', '255,154,92']
 const HOVERABLE = 'a, button, [role="tab"], [data-cursor], summary, label, select'
 
 export default function Cursor() {

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 import { pitch, profile } from './data'
 import { Roll } from './fx/GenZ'
+import Smoke from './fx/Smoke'
 
 const DeskScene = lazy(() => import('./hero3d/DeskScene'))
 
@@ -33,7 +34,7 @@ function Pitch() {
       </h1>
       <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{pitch.sub}</p>
       <div className="mt-7 flex flex-wrap gap-3">
-        <a href="#contact" data-cursor="let's go" className="magnetic btn-shine group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-aqua px-6 py-3 font-medium text-deep shadow-[0_0_30px_-8px_rgba(60,196,220,.9)] transition hover:bg-mint">
+        <a href="#contact" data-cursor="let's go" className="magnetic btn-shine group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-aqua px-6 py-3 font-medium text-deep shadow-[0_0_30px_-8px_rgba(255,122,61,.9)] transition hover:bg-mint">
           <Roll>Start a project</Roll> <ArrowRight size={18} className="transition group-hover:translate-x-1" />
         </a>
         <a href="#demos" data-cursor="watch" className="magnetic inline-flex items-center gap-2 rounded-full border border-mint/25 bg-deep/60 px-6 py-3 font-medium text-ink backdrop-blur transition hover:border-aqua/60">
@@ -102,6 +103,8 @@ export default function Hero() {
     <section id="top" ref={wrap} className={reduced ? 'relative h-[100svh]' : 'relative h-[260vh]'}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="absolute inset-0">{scene}</div>
+        {/* smoke drifting over the desk */}
+        <div className="pointer-events-none absolute inset-0 opacity-60 mix-blend-screen"><Smoke /></div>
 
         {/* legibility vignettes */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-deep/80 to-transparent" />

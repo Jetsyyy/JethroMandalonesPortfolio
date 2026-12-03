@@ -17,7 +17,7 @@ function CertModal({ c, onClose }: { c: Certificate; onClose: () => void }) {
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
   }, [onClose])
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={c.title} onClick={onClose}
+    <div role="dialog" data-lenis-prevent aria-modal="true" aria-label={c.title} onClick={onClose}
       className="panel-in fixed inset-0 z-[100] flex flex-col items-center justify-center bg-space/90 p-4 backdrop-blur-md">
       <div className="mb-4 flex w-full max-w-5xl items-center justify-between gap-4" onClick={(e) => e.stopPropagation()}>
         <div>
@@ -55,7 +55,7 @@ function FlashCard({ c, i, onView }: { c: Certificate; i: number; onView: () => 
         style={{ transform: flipped ? 'rotateY(180deg)' : 'none' }}
       >
         {/* front: the certificate */}
-        <div className="absolute inset-0 overflow-hidden rounded-2xl bg-[#f3f6f8] shadow-[0_30px_60px_-30px_rgba(0,0,0,.9)] ring-1 ring-mint/15 transition duration-300 [backface-visibility:hidden] group-hover:ring-lime/50 group-hover:[box-shadow:0_30px_60px_-30px_rgba(0,0,0,.9),0_0_40px_-10px_rgba(214,247,255,.55)]">
+        <div className="absolute inset-0 overflow-hidden rounded-2xl bg-[#f3f6f8] shadow-[0_30px_60px_-30px_rgba(0,0,0,.9)] ring-1 ring-mint/15 transition duration-300 [backface-visibility:hidden] group-hover:ring-lime/50 group-hover:[box-shadow:0_30px_60px_-30px_rgba(0,0,0,.9),0_0_40px_-10px_rgba(255,200,150,.55)]">
           <img src={thumb(c.driveId, 1000)} alt={c.title} loading="lazy" className="h-full w-full object-cover text-transparent"
             onError={(e) => {
               // Google occasionally hiccups; retry once via the Drive thumbnail endpoint

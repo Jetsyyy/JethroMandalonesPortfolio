@@ -32,7 +32,7 @@ function Lightbox({ src, title, onClose }: { src: string; title: string; onClose
     return () => document.removeEventListener('keydown', k)
   }, [onClose])
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={title} onClick={onClose}
+    <div role="dialog" data-lenis-prevent aria-modal="true" aria-label={title} onClick={onClose}
       className="panel-in fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-space/95 p-4 backdrop-blur-md">
       <button onClick={onClose} aria-label="Close photo" className="absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full border border-mint/25 text-mint hover:border-lime hover:text-lime sm:right-8 sm:top-8"><X size={20} /></button>
       <img src={src} alt={title} className="max-h-[80vh] max-w-full rounded-2xl ring-1 ring-mint/20" onClick={(e) => e.stopPropagation()} />
@@ -86,26 +86,26 @@ export default function About() {
           <div className="relative mx-auto w-full max-w-[440px]">
             {/* giant solid word BEHIND the portrait */}
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-[34%] z-0 w-[260vw] -translate-x-1/2 -translate-y-1/2 overflow-hidden lg:w-[200vw]">
-              <p className="whitespace-nowrap font-display text-[30vw] font-bold leading-none tracking-[-.04em] text-[#0B2A36] lg:text-[17vw]"
+              <p className="whitespace-nowrap font-display text-[30vw] font-bold leading-none tracking-[-.04em] text-[#262522] lg:text-[17vw]"
                 style={{ transform: `translateX(${drift}%)` }}>{WORD}{WORD}</p>
             </div>
 
             <div className="relative z-10 aspect-[737/1031]" style={{ transform: reduced ? undefined : `translateY(${p * -24}px)` }}>
               {/* ice rim light */}
-              <div aria-hidden className="absolute -inset-6 rounded-t-full bg-[radial-gradient(closest-side,rgba(168,232,244,.22),transparent)] blur-2xl" />
+              <div aria-hidden className="absolute -inset-6 rounded-t-full bg-[radial-gradient(closest-side,rgba(255,179,122,.22),transparent)] blur-2xl" />
               <div className="relative h-full overflow-hidden rounded-t-full ring-1 ring-mint/25 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]">
                 <img src={asset('portrait.jpg')} alt="Portrait of Jethro Katigbak Mandalones in a barong" loading="lazy"
                   className="h-full w-full object-cover object-top saturate-[.85]"
                   style={{ transform: reduced ? undefined : `scale(${1.08 - Math.abs(p) * 0.06})` }} />
                 {/* petrol grade so the photo sits in the scene */}
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-deep via-deep/10 to-transparent mix-blend-multiply" />
-                <div aria-hidden className="absolute inset-0 bg-[#3CC4DC]/10 mix-blend-soft-light" />
+                <div aria-hidden className="absolute inset-0 bg-[#FF7A3D]/10 mix-blend-soft-light" />
               </div>
 
               {/* outlined copy of the word OVER the portrait: reads as if it wraps around you */}
               <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-t-full [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]">
                 <div className="absolute left-1/2 top-[34%] w-[260vw] -translate-x-1/2 -translate-y-1/2 lg:w-[200vw]">
-                  <p className="whitespace-nowrap font-display text-[30vw] font-bold leading-none tracking-[-.04em] text-transparent [-webkit-text-stroke:1.5px_rgba(214,247,255,.55)] lg:text-[17vw]"
+                  <p className="whitespace-nowrap font-display text-[30vw] font-bold leading-none tracking-[-.04em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,200,150,.55)] lg:text-[17vw]"
                     style={{ transform: `translateX(${drift}%)` }}>{WORD}{WORD}</p>
                 </div>
               </div>
@@ -172,7 +172,7 @@ export default function About() {
         <div className="grid gap-8 sm:grid-cols-3 sm:gap-6">
           {MOMENTS.map((m, i) => (
             <button key={m.src} onClick={() => setOpen(i)}
-              className="group relative rounded-[18px] bg-[#EEF4F6] p-3 pb-14 text-left shadow-[0_30px_60px_-25px_rgba(0,0,0,.9)] transition-[transform,opacity] duration-[900ms] [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:z-10 hover:!rotate-0 hover:scale-[1.04]"
+              className="group relative rounded-[18px] bg-[#F5F4F1] p-3 pb-14 text-left shadow-[0_30px_60px_-25px_rgba(0,0,0,.9)] transition-[transform,opacity] duration-[900ms] [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:z-10 hover:!rotate-0 hover:scale-[1.04]"
               style={{
                 transform: dealt || reduced ? `rotate(${m.rot}deg)` : `translate(${(1 - i) * 110}%, 60px) rotate(${m.rot * 3}deg) scale(.9)`,
                 opacity: dealt || reduced ? 1 : 0,
@@ -182,11 +182,11 @@ export default function About() {
                 <img src={asset(m.src)} alt={m.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
               </span>
               <span className="absolute inset-x-4 bottom-3">
-                <span className="block truncate font-serif text-lg italic leading-tight text-[#062430]">{m.title}</span>
-                <span className="block truncate font-mono text-[10px] uppercase tracking-wider text-[#4E7381]">{m.note}</span>
+                <span className="block truncate font-serif text-lg italic leading-tight text-[#201F1C]">{m.title}</span>
+                <span className="block truncate font-mono text-[10px] uppercase tracking-wider text-[#6E6D6A]">{m.note}</span>
               </span>
               {/* tape */}
-              <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[-4deg] rounded-sm bg-[#A8E8F4]/50 backdrop-blur-sm" />
+              <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[-4deg] rounded-sm bg-[#FFB37A]/50 backdrop-blur-sm" />
             </button>
           ))}
         </div>
