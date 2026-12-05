@@ -192,7 +192,7 @@ export const education = {
   degree: 'BS Information Systems',
   major: 'Major in Business Analytics',
   years: '2022 – 2026',
-  // Jethro confirmed: capstone was for Genrev Meat Production (2026-12-05)
+  // Jethro confirmed: capstone was for Genrev Meat Production (2026-12-05); it's the first entry in `projects`
   capstone: { role: 'Lead Programmer', project: 'Genrev Meat Production' },
   honors: ["Top 6 Dean's Lister", 'Leadership Award', 'Service Award', 'Loyalty Award – Gawad Hiraya'],
 }
@@ -255,19 +255,32 @@ export type Project = {
   badge?: string
   featured?: boolean
   link?: string
-  mock: 'analytics' | 'chat' | 'mobile' | 'web'
+  // real screenshots in public/projects/<slug>/; shown in the browser frame instead of the mock
+  shots?: { src: string; alt: string }[]
+  mock: 'analytics' | 'chat' | 'mobile' | 'web' | 'ojt'
 }
 
 export const projects: Project[] = [
   {
-    title: "Joshua's Meat Products Inc.",
+    title: 'Genrev Meat Production',
     kind: 'Predictive Analytics & Inventory Forecasting System',
-    role: 'Lead Programmer / System Analyst',
+    role: 'Lead Programmer / System Analyst · Capstone',
+    badge: 'Capstone project',
     description:
       'A web-based system that forecasts inventory demand and surfaces predictive insights so the business can plan production and cut waste.',
     tech: ['Laravel', 'PHP', 'MySQL', 'Analytics'],
     mock: 'analytics',
     featured: true,
+  },
+  {
+    title: 'TrackIt',
+    kind: 'Centralized OJT Tracking & Documentation System',
+    role: 'Full-Stack Developer · Freelance',
+    description:
+      'Built for a CCSE capstone team at DLSP: one Flutter app with Student, Instructor and Admin portals. Students upload weekly time records and accomplishment reports, instructors approve the hours, and admins manage sections, partner companies and requirements, with Excel and PDF reports.',
+    tech: ['Flutter', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Vercel'],
+    link: 'https://trackit-ojt-system.vercel.app',
+    mock: 'ojt',
   },
   {
     title: 'Succor Haven',
