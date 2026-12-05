@@ -114,18 +114,36 @@ export default function Hero() {
         {/* ── Act 1: flat-lay with a giant wordmark ── */}
         {!reduced && (
           <div className="pointer-events-none absolute inset-0" style={{ opacity: intro, transform: `translateY(${-p * 120}px)` }} aria-hidden={intro < 0.1}>
-            <div className="absolute left-4 top-24 sm:left-8 sm:top-24">
+            <div className="absolute left-4 right-4 top-24 sm:left-8 sm:right-auto sm:top-24">
               <p className="mb-2 font-mono text-[11px] uppercase tracking-[.3em] text-mint/80 sm:text-xs">Full-stack developer · AI integration</p>
               <p className="font-display text-[23vw] font-bold leading-[.8] tracking-[-.04em] text-white drop-shadow-[0_8px_30px_rgba(0,0,0,.45)] sm:text-[15vw]">
                 JETHRO
               </p>
+              {/* the value line, readable in the first second */}
+              <p className="mt-4 max-w-xl font-display text-2xl font-semibold leading-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,.7)] sm:mt-5 sm:text-4xl">
+                {pitch.headline} <span className="text-aqua">{pitch.headlineAccent}</span>
+              </p>
             </div>
-            <div className="pointer-events-auto absolute bottom-24 left-4 right-4 max-w-xs rounded-2xl border border-white/15 bg-white/10 p-5 text-white shadow-2xl backdrop-blur-xl sm:bottom-10 sm:left-8 sm:right-auto">
-              <p className="font-display text-lg font-semibold uppercase leading-tight">Designed, built<br />and shipped by<br />Jethro Mandalones.</p>
-              <p className="mt-6 text-xs text-white/70">IS graduate in Business Analytics. Building web, mobile and AI systems from {profile.location.split(',')[0]}.</p>
-            </div>
-            <div className="absolute bottom-10 right-8 hidden max-w-[16rem] text-right text-sm leading-relaxed text-ink/90 md:block">
-              Web apps, AI tools and analytics systems, made to solve real business problems.
+            <div className="absolute bottom-20 left-4 right-4 max-w-sm rounded-2xl border border-white/15 bg-space/55 p-5 text-white shadow-2xl backdrop-blur-xl sm:bottom-10 sm:left-8 sm:right-auto"
+              style={{ pointerEvents: intro > 0.4 ? 'auto' : 'none' }}>
+              <p className="status-pill">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+                </span>
+                Open to work · freelance &amp; full-time
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink/85">
+                Web apps, AI tools and analytics systems, designed, built and shipped from {profile.location.split(',')[0]}.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <a href="#contact" data-cursor="hire" className="magnetic btn-shine relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-aqua px-5 py-2.5 text-sm font-medium text-deep shadow-[0_0_30px_-8px_rgba(255,122,61,.9)] transition hover:bg-mint">
+                  <Roll>Hire me</Roll> <ArrowRight size={16} />
+                </a>
+                <a href="#demos" data-cursor="watch" className="magnetic inline-flex items-center gap-2 rounded-full border border-mint/25 bg-deep/60 px-5 py-2.5 text-sm font-medium text-ink transition hover:border-aqua/60">
+                  <Roll>Watch demos</Roll>
+                </a>
+              </div>
             </div>
             <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[.3em] text-mint/80 sm:flex">
               Scroll to open

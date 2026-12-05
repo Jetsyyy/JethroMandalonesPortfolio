@@ -16,7 +16,7 @@ import useSpotlight from './fx/useSpotlight'
 import useInteractions from './fx/useInteractions'
 import Cursor from './fx/Cursor'
 import { useSmoothScroll } from './fx/motion'
-import { Dock, Roll, Scramble, Sticker, Ticker } from './fx/GenZ'
+import { Dock, Roll, Sticker, Ticker } from './fx/GenZ'
 import Hero from './Hero'
 import About from './About'
 import SkillPill from './SkillPill'
@@ -82,9 +82,9 @@ function useCycle(length: number, ms = 2400) {
 function Section({ id, eyebrow, title, intro, sticker, children }: { id: string; eyebrow: string; title: ReactNode; intro?: string; sticker?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
-      <div className="reveal mb-12 max-w-3xl">
+      <div className="reveal head-wash mb-12 max-w-3xl">
         <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <p className="eyebrow flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-lime to-emerald" /><Scramble text={eyebrow} /></p>
+          <p className="eyebrow flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-lime to-emerald" />{eyebrow}</p>
           {sticker}
         </div>
         <h2 className="title-rise font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">{title}</h2>
@@ -257,7 +257,7 @@ function Services() {
 function Qualifications() {
   const icons = [<Code2 />, <Brain />, <BarChart3 />, <Layout />, <FileText />, <Users />]
   return (
-    <Section id="qualifications" eyebrow="Qualifications & education" title={<>What I bring to <span className="accent">a team.</span></>} sticker={<Sticker tone="outline" rotate={5}>top 6 dean's lister ✦</Sticker>}>
+    <Section id="qualifications" eyebrow="Qualifications & education" title={<>What I bring to <span className="accent">a team.</span></>}>
       <div className="reveal glass relative mb-5 grid gap-6 overflow-hidden p-7 sm:p-8 md:grid-cols-[auto_1fr_auto] md:items-center">
         <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-aqua/15 blur-3xl" />
         <div className="grid h-14 w-14 place-items-center rounded-2xl bg-aqua/10 text-aqua"><GraduationCap size={28} /></div>
@@ -303,9 +303,9 @@ function Stack() {
   const half = Math.ceil(all.length / 2)
   return (
     <section id="stack" className="py-20 md:py-28">
-      <div className="reveal mx-auto mb-12 max-w-6xl px-4 text-center sm:px-6">
+      <div className="reveal head-wash mx-auto mb-12 max-w-6xl px-4 text-center sm:px-6">
         <div className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-          <p className="eyebrow"><Scramble text="Technical skills" /></p>
+          <p className="eyebrow">Technical skills</p>
           <Sticker tone="aqua" rotate={-6}>full-stack, fr ⚡</Sticker>
         </div>
         <h2 className="title-rise font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
@@ -358,7 +358,7 @@ function Stack() {
 
 function Experience() {
   return (
-    <Section id="experience" eyebrow="Professional experience" title={<>Where I've <span className="accent">worked.</span></>} sticker={<Sticker tone="aqua" rotate={-5}>486 hrs of OJT ✓</Sticker>}>
+    <Section id="experience" eyebrow="Professional experience" title={<>Where I've <span className="accent">worked.</span></>}>
       <ol className="relative ml-3 border-l border-transparent [border-image:linear-gradient(to_bottom,#FFC896,#FF9A5C_40%,#6E6B67_80%,transparent)_1]">
         {experience.map((e) => (
           <li key={e.role + e.org} className="reveal relative mb-8 pl-8 last:mb-0">
@@ -398,10 +398,9 @@ function Demos() {
   return (
     <section id="demos" className="relative overflow-hidden py-20 md:py-28">
       <div className="reveal mx-auto mb-6 flex max-w-6xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6">
-        <div className="max-w-xl">
+        <div className="head-wash max-w-xl">
           <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <p className="eyebrow"><Scramble text="Proof of work" /></p>
-            <Sticker tone="ice" rotate={5}>press play ▶</Sticker>
+            <p className="eyebrow">Proof of work</p>
           </div>
           <h2 className="title-rise font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             Don't take my word for it. <span className="accent">Watch it run.</span>
@@ -539,7 +538,7 @@ function Leadership() {
   const top = leadership.find((l) => l.highlight)!
   const rest = leadership.filter((l) => !l.highlight)
   return (
-    <Section id="leadership" eyebrow="Leadership & achievements" title={<>Leading beyond <span className="accent">the code.</span></>} sticker={<Sticker tone="outline" rotate={-6}>IS Club VP 👑</Sticker>}>
+    <Section id="leadership" eyebrow="Leadership & achievements" title={<>Leading beyond <span className="accent">the code.</span></>}>
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <div className="reveal glass relative overflow-hidden p-8">
           <div className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-aqua/15 blur-3xl" />
