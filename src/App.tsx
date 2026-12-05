@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowRight, Award, BarChart3, Brain, Briefcase, Check, Code2, Compass,
+  ArrowRight, ArrowUpRight, Award, BarChart3, Brain, Briefcase, Check, Code2, Compass,
   FileText, GraduationCap, Layout, MapPin, Menu, Palette, Server,
   Smartphone, Users, Wrench, X,
 } from 'lucide-react'
@@ -452,6 +452,26 @@ function ProjectMock({ kind }: { kind: Project['mock'] }) {
       </div>
     )
   }
+  if (kind === 'ojt') {
+    // TrackIt placeholder (until real screenshots): a week's DTR + AR submission and its approval
+    const rows = [['Daily Time Record', 'Approved'], ['Accomplishment Report', 'Approved'], ['OJT requirements', 'Pending']]
+    return (
+      <div className="flex h-full items-center justify-center">
+        <div className="w-48 rounded-[1.6rem] border-4 border-dark bg-deep p-3 shadow-xl shadow-black/40">
+          <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-dark" />
+          <p className="text-[10px] text-muted">This week</p>
+          <p className="font-display text-sm font-semibold text-white">DTR &amp; AR submission</p>
+          <p className="mt-2 text-[9px] text-muted">OJT hours approved</p>
+          <div className="mt-1 h-1.5 rounded-full bg-dark"><div className="h-full w-3/5 rounded-full bg-aqua" /></div>
+          {rows.map(([t, st]) => (
+            <div key={t} className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-dark px-2.5 py-2 text-[9px] text-ink">
+              {t}<span className={st === 'Approved' ? 'text-lime' : 'text-muted'}>{st}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
   if (kind === 'mobile') {
     return (
       <div className="flex h-full items-center justify-center">
@@ -479,6 +499,25 @@ function ProjectMock({ kind }: { kind: Project['mock'] }) {
         <span className="mt-4 h-6 w-24 rounded-full bg-aqua" />
       </div>
       <div className="grid grid-cols-3 gap-3">{[0, 1, 2].map((i) => <span key={i} className="h-12 rounded-lg border border-mint/10 bg-deep/70" />)}</div>
+    </div>
+  )
+}
+
+/* real screenshots inside the browser frame, with dots to switch */
+function ProjectShots({ shots }: { shots: NonNullable<Project['shots']> }) {
+  const [i, setI] = useState(0)
+  const base = import.meta.env.BASE_URL
+  return (
+    <div className="relative h-72 bg-deep sm:h-80">
+      <img key={i} src={base + shots[i].src} alt={shots[i].alt} loading="lazy" className="panel-in h-full w-full object-cover object-top" />
+      {shots.length > 1 && (
+        <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
+          {shots.map((sh, n) => (
+            <button key={sh.src} onClick={() => setI(n)} aria-label={`Screenshot ${n + 1}: ${sh.alt}`}
+              className={`h-2 rounded-full transition-all ${n === i ? 'w-6 bg-lime' : 'w-2 bg-white/40 hover:bg-white/70'}`} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -511,16 +550,19 @@ function Work() {
               <span className="h-2.5 w-2.5 rounded-full bg-mint/30" />
               <span className="h-2.5 w-2.5 rounded-full bg-mint/30" />
               <span className="h-2.5 w-2.5 rounded-full bg-mint/30" />
-              <span className="ml-3 truncate rounded-md bg-dark px-3 py-1 font-mono text-xs text-muted">work/{slug}</span>
+              {p.link
+                ? <a href={p.link} target="_blank" rel="noreferrer" data-cursor="open" className="ml-3 truncate rounded-md bg-dark px-3 py-1 font-mono text-xs text-mint transition hover:text-lime">{new URL(p.link).host}</a>
+                : <span className="ml-3 truncate rounded-md bg-dark px-3 py-1 font-mono text-xs text-muted">work/{slug}</span>}
             </div>
-            <div className="h-72 bg-gradient-to-br from-dark/80 to-deep p-5 sm:h-80">
-              <ProjectMock kind={p.mock} />
-            </div>
+            {p.shots?.length
+              ? <ProjectShots shots={p.shots} />
+              : <div className="h-72 bg-gradient-to-br from-dark/80 to-deep p-5 sm:h-80"><ProjectMock kind={p.mock} /></div>}
           </div>
           <div>
             <div className="mb-4 flex flex-wrap gap-2">
               {p.featured && <span className="chip !border-aqua !bg-aqua !text-deep">Featured</span>}
               {p.badge && <span className="chip inline-flex items-center gap-1"><Award size={12} /> {p.badge}</span>}
+              {p.link && <span className="chip inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-lime shadow-[0_0_6px] shadow-lime" />Live</span>}
             </div>
             <h3 className="font-display text-3xl font-semibold text-white">{p.title}</h3>
             <p className="mt-1 text-lg text-mint">{p.kind}</p>
@@ -529,6 +571,12 @@ function Work() {
             <div className="mt-4 flex flex-wrap gap-2">
               {p.tech.map((t) => <span key={t} className="chip">{t}</span>)}
             </div>
+            {p.link && (
+              <a href={p.link} target="_blank" rel="noreferrer" data-cursor="open"
+                className="magnetic btn-shine relative mt-6 inline-flex items-center gap-2 overflow-hidden rounded-full bg-aqua px-5 py-2.5 text-sm font-medium text-deep shadow-[0_0_30px_-8px_rgba(255,122,61,.9)] transition hover:bg-mint">
+                <Roll>Open live app</Roll> <ArrowUpRight size={16} />
+              </a>
+            )}
           </div>
         </div>
       </div>

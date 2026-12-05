@@ -27,7 +27,7 @@ The site is positioned as **selling Jethro's skills** to clients/employers, not 
 Modals (case study, certificate viewer, demo video) render through `createPortal` to `document.body` so they sit above the fixed navbar.
 
 ## Project accuracy
-**TalkReady** and **E-Athleta** are NOT Jethro's projects, and he has **no IEEE APWiMob paper**. Never add them back. Current projects: Joshua's Meat Products (forecasting), Succor Haven, eKalinga; demos: Genrev Systems, Sandalivid, Succor Haven. Jethro's **capstone** (he was Lead Programmer) was for **Genrev Meat Production**; Joshua's Meat Products is a separate, non-capstone project, so never give it a capstone badge.
+**TalkReady** and **E-Athleta** are NOT Jethro's projects, and he has **no IEEE APWiMob paper**. Never add them back. Current projects: Joshua's Meat Products (forecasting), Succor Haven, eKalinga; demos: Genrev Systems, Sandalivid, Succor Haven. Jethro's **capstone** (he was Lead Programmer) was for **Genrev Meat Production**; Joshua's Meat Products is a separate, non-capstone project, so never give it a capstone badge. **TrackIt** (OJT tracking system, https://trackit-ojt-system.vercel.app, repo Jetsyyy/trackit-ojt-system) was built by Jethro as a **freelance** full-stack developer for a DLSP capstone team; it is not his own capstone. Project screenshots go in `public/projects/<slug>/` and are listed in a project's `shots`; until then the browser frame shows a code-drawn mock.
 
 ## Experience accuracy
 Keep the OJT (Alexa's Engineering Services), freelance work, and the Gallagher's Resource short-term engagement as **separate** entries. Don't present them as ongoing or full-time employment.

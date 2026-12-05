@@ -255,7 +255,9 @@ export type Project = {
   badge?: string
   featured?: boolean
   link?: string
-  mock: 'analytics' | 'chat' | 'mobile' | 'web'
+  // real screenshots in public/projects/<slug>/; shown in the browser frame instead of the mock
+  shots?: { src: string; alt: string }[]
+  mock: 'analytics' | 'chat' | 'mobile' | 'web' | 'ojt'
 }
 
 export const projects: Project[] = [
@@ -268,6 +270,16 @@ export const projects: Project[] = [
     tech: ['Laravel', 'PHP', 'MySQL', 'Analytics'],
     mock: 'analytics',
     featured: true,
+  },
+  {
+    title: 'TrackIt',
+    kind: 'Centralized OJT Tracking & Documentation System',
+    role: 'Full-Stack Developer · Freelance',
+    description:
+      'Built for a DLSP capstone team: one Flutter app with Student, Instructor and Admin portals. Students upload weekly time records and accomplishment reports, instructors approve the hours, and admins manage sections, partner companies and requirements, with Excel and PDF reports.',
+    tech: ['Flutter', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Vercel'],
+    link: 'https://trackit-ojt-system.vercel.app',
+    mock: 'ojt',
   },
   {
     title: 'Succor Haven',
