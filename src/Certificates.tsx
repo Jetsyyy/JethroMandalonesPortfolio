@@ -98,23 +98,19 @@ function FlashCard({ c, i, onView }: { c: Certificate; i: number; onView: () => 
   )
 }
 
+/** Certificate flashcards; lives in the Résumé section's "Certificates" tab. */
 export default function Certificates() {
   const [open, setOpen] = useState<Certificate | null>(null)
   return (
-    <section id="certificates" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
-      <div className="reveal mb-12 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow mb-4 flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-lime to-emerald" />Certificates & seminars</p>
-          <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
-            Proof I keep <span className="accent">learning.</span>
-          </h2>
-        </div>
+    <>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <p className="font-display text-2xl font-semibold text-white sm:text-3xl">Proof I keep <span className="accent">learning.</span></p>
         <p className="max-w-xs font-mono text-xs leading-relaxed text-muted">Tap a card to flip it for the details. Hit View for the full certificate.</p>
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         {certificates.map((c, i) => <FlashCard key={c.driveId} c={c} i={i} onView={() => setOpen(c)} />)}
       </div>
       {open && <CertModal c={open} onClose={() => setOpen(null)} />}
-    </section>
+    </>
   )
 }

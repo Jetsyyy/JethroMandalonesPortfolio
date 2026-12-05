@@ -5,7 +5,7 @@ import {
   Smartphone, Users, Wrench, X,
 } from 'lucide-react'
 import {
-  education, experience, leadership, leadershipSummary, pitch, profile,
+  certificates, education, experience, leadership, leadershipSummary, pitch, profile,
   projects, qualifications, services, specializations, techStack, type Project,
 } from './data'
 import DemoDeck from './DemoDeck'
@@ -27,15 +27,11 @@ import AIShowcase from './AIShowcase'
 
 const NAV = [
   { id: 'services', label: 'Services' },
-  { id: 'ai', label: 'AI' },
   { id: 'about', label: 'About' },
   { id: 'stack', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'demos', label: 'Demos' },
-  { id: 'projects', label: 'Work' },
+  { id: 'work', label: 'Work' },
   { id: 'creative', label: 'Creative' },
-  { id: 'leadership', label: 'Leadership' },
-  { id: 'certificates', label: 'Certs' },
+  { id: 'resume', label: 'Résumé' },
 ]
 
 const STACK_ICONS: Record<string, ReactNode> = {
@@ -79,9 +75,9 @@ function useCycle(length: number, ms = 2400) {
   return i
 }
 
-function Section({ id, eyebrow, title, intro, sticker, children }: { id: string; eyebrow: string; title: ReactNode; intro?: string; sticker?: ReactNode; children: ReactNode }) {
+function Section({ id, eyebrow, title, intro, sticker, flush, children }: { id: string; eyebrow: string; title: ReactNode; intro?: string; sticker?: ReactNode; flush?: boolean; children: ReactNode }) {
   return (
-    <section id={id} className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+    <section id={id} className={`relative mx-auto max-w-6xl px-4 pt-20 sm:px-6 md:pt-28 ${flush ? '' : 'pb-20 md:pb-28'}`}>
       <div className="reveal head-wash mb-12 max-w-3xl">
         <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="eyebrow flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-lime to-emerald" />{eyebrow}</p>
@@ -158,7 +154,7 @@ function Navbar() {
           <span className="hidden font-display font-semibold text-white transition group-hover:[text-shadow:0_0_14px_rgba(255,179,122,.7)] sm:inline">Jethro M.</span>
         </a>
 
-        <ul ref={listRef} className="relative hidden items-center gap-0.5 xl:flex">
+        <ul ref={listRef} className="relative hidden items-center gap-0.5 lg:flex">
           {/* sliding glow pill under the section you're in */}
           <span aria-hidden className="pointer-events-none absolute top-1/2 h-9 -translate-y-1/2 rounded-full border border-lime/40 bg-gradient-to-b from-lime/15 to-aqua/5 shadow-[0_0_22px_-2px_rgba(255,200,150,.45),inset_0_1px_0_rgba(255,255,255,.12)] transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]"
             style={{ left: pill.left, width: pill.width, opacity: pill.show ? 1 : 0 }} />
@@ -179,7 +175,7 @@ function Navbar() {
           <a href="#contact" data-cursor="hire" className="magnetic btn-shine relative hidden items-center gap-1.5 overflow-hidden rounded-full bg-aqua px-4 py-2 text-sm font-medium text-deep shadow-[0_0_24px_-6px_rgba(255,122,61,.8)] transition hover:bg-mint hover:shadow-[0_0_32px_-4px_rgba(255,179,122,.95)] sm:inline-flex">
             <Roll>Hire me</Roll> <ArrowRight size={15} />
           </a>
-          <button onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-lg text-mint transition hover:[filter:drop-shadow(0_0_8px_rgba(255,179,122,.8))] xl:hidden" aria-label="Toggle menu" aria-expanded={open}>
+          <button onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-lg text-mint transition hover:[filter:drop-shadow(0_0_8px_rgba(255,179,122,.8))] lg:hidden" aria-label="Toggle menu" aria-expanded={open}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
@@ -193,7 +189,7 @@ function Navbar() {
         )}
       </nav>
       {open && (
-        <ul className="glass panel-in mx-3 mt-2 flex flex-col p-2 xl:hidden">
+        <ul className="glass panel-in mx-3 mt-2 flex flex-col p-2 lg:hidden">
           {[...NAV, { id: 'contact', label: 'Hire me' }].map((n) => (
             <li key={n.id}>
               <a href={`#${n.id}`} onClick={() => setOpen(false)}
@@ -254,11 +250,11 @@ function Services() {
   )
 }
 
-function Qualifications() {
+function EducationPanel() {
   const icons = [<Code2 />, <Brain />, <BarChart3 />, <Layout />, <FileText />, <Users />]
   return (
-    <Section id="qualifications" eyebrow="Qualifications & education" title={<>What I bring to <span className="accent">a team.</span></>}>
-      <div className="reveal glass relative mb-5 grid gap-6 overflow-hidden p-7 sm:p-8 md:grid-cols-[auto_1fr_auto] md:items-center">
+    <>
+      <div className="reveal glass relative grid gap-6 overflow-hidden p-7 sm:p-8 md:grid-cols-[auto_1fr_auto] md:items-center">
         <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-aqua/15 blur-3xl" />
         <div className="grid h-14 w-14 place-items-center rounded-2xl bg-aqua/10 text-aqua"><GraduationCap size={28} /></div>
         <div>
@@ -271,6 +267,7 @@ function Qualifications() {
         </div>
         <span className="font-mono text-sm text-aqua md:self-start">{education.years}</span>
       </div>
+      <p className="mb-5 mt-10 font-display text-2xl font-semibold text-white sm:text-3xl">What I bring <span className="accent">to a team.</span></p>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {qualifications.map((q, n) => (
           <div key={q.title} className="reveal glass glass-hover spotlight p-6" style={{ transitionDelay: `${n * 60}ms` }}>
@@ -280,7 +277,7 @@ function Qualifications() {
           </div>
         ))}
       </div>
-    </Section>
+    </>
   )
 }
 
@@ -356,9 +353,9 @@ function Stack() {
   )
 }
 
-function Experience() {
+function ExperiencePanel() {
   return (
-    <Section id="experience" eyebrow="Professional experience" title={<>Where I've <span className="accent">worked.</span></>}>
+    <>
       <ol className="relative ml-3 border-l border-transparent [border-image:linear-gradient(to_bottom,#FFC896,#FF9A5C_40%,#6E6B67_80%,transparent)_1]">
         {experience.map((e) => (
           <li key={e.role + e.org} className="reveal relative mb-8 pl-8 last:mb-0">
@@ -389,18 +386,18 @@ function Experience() {
           </li>
         ))}
       </ol>
-    </Section>
+    </>
   )
 }
 
 /* ───────────── Demos: proof of work, swipeable flip cards ───────────── */
-function Demos() {
+function DemosBlock() {
   return (
-    <section id="demos" className="relative overflow-hidden py-20 md:py-28">
+    <div id="demos" className="relative scroll-mt-20 overflow-hidden pt-24 md:pt-32">
       <div className="reveal mx-auto mb-6 flex max-w-6xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6">
         <div className="head-wash max-w-xl">
           <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <p className="eyebrow">Proof of work</p>
+            <p className="eyebrow">Proof of work · recorded demos</p>
           </div>
           <h2 className="title-rise font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             Don't take my word for it. <span className="accent">Watch it run.</span>
@@ -413,7 +410,7 @@ function Demos() {
       <div className="reveal">
         <DemoDeck />
       </div>
-    </section>
+    </div>
   )
 }
 
@@ -482,12 +479,13 @@ function ProjectMock({ kind }: { kind: Project['mock'] }) {
   )
 }
 
-function Projects() {
+function Work() {
   const [active, setActive] = useState(0)
   const p = projects[active]
   const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
   return (
-    <Section id="projects" eyebrow="Featured work" title={<>Systems I've <span className="accent">shipped.</span></>} sticker={<Sticker tone="ice" rotate={6}>built, tested, shipped</Sticker>}>
+    <section id="work" className="relative">
+    <Section id="projects" eyebrow="Featured work" title={<>Systems I've <span className="accent">shipped.</span></>} sticker={<Sticker tone="ice" rotate={6}>built, tested, shipped</Sticker>} flush>
       <div className="reveal">
         <div role="tablist" aria-label="Projects" className="glass mx-auto mb-8 flex max-w-full gap-1 overflow-x-auto !rounded-full p-1.5 sm:w-fit">
           {projects.map((pr, n) => (
@@ -531,14 +529,15 @@ function Projects() {
         </div>
       </div>
     </Section>
+    <DemosBlock />
+    </section>
   )
 }
 
-function Leadership() {
+function LeadershipPanel() {
   const top = leadership.find((l) => l.highlight)!
   const rest = leadership.filter((l) => !l.highlight)
   return (
-    <Section id="leadership" eyebrow="Leadership & achievements" title={<>Leading beyond <span className="accent">the code.</span></>}>
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <div className="reveal glass relative overflow-hidden p-8">
           <div className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-aqua/15 blur-3xl" />
@@ -569,6 +568,69 @@ function Leadership() {
           <p className="mt-5 font-mono text-xs text-muted">{education.school}</p>
         </div>
       </div>
+  )
+}
+
+/* ───────────── Résumé: experience, education, leadership and certificates in one tabbed section ───────────── */
+const RESUME_TABS = [
+  { id: 'experience', label: 'Experience', icon: <Briefcase size={15} /> },
+  { id: 'education', label: 'Education', icon: <GraduationCap size={15} /> },
+  { id: 'leadership', label: 'Leadership', icon: <Users size={15} /> },
+  { id: 'certificates', label: 'Certificates', icon: <Award size={15} /> },
+] as const
+type ResumeTab = (typeof RESUME_TABS)[number]['id']
+// old section links (#experience, #qualifications, …) still land on the right tab
+const LEGACY_HASH: Record<string, ResumeTab> = {
+  experience: 'experience', qualifications: 'education', education: 'education', leadership: 'leadership', certificates: 'certificates',
+}
+
+function Resume() {
+  const [tab, setTab] = useState<ResumeTab>('experience')
+  const counts: Record<ResumeTab, number> = {
+    experience: experience.length, education: qualifications.length, leadership: leadership.length, certificates: certificates.length,
+  }
+
+  useEffect(() => {
+    const fromHash = () => {
+      const t = LEGACY_HASH[window.location.hash.slice(1)]
+      if (!t) return
+      setTab(t)
+      requestAnimationFrame(() => document.getElementById('resume')?.scrollIntoView({ block: 'start' }))
+    }
+    fromHash()
+    window.addEventListener('hashchange', fromHash)
+    return () => window.removeEventListener('hashchange', fromHash)
+  }, [])
+
+  return (
+    <Section
+      id="resume"
+      eyebrow="Résumé"
+      title={<>Worked, studied <span className="accent">and led.</span></>}
+      intro="The full background in one place: where I've worked, what I studied, the teams I've led and what I keep learning."
+    >
+      <div className="reveal mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div role="tablist" aria-label="Résumé" className="glass grid w-full grid-cols-2 gap-1 !rounded-2xl p-1.5 sm:flex sm:w-auto sm:!rounded-full">
+          {RESUME_TABS.map((t) => (
+            <button key={t.id} role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={tab === t.id} onClick={() => setTab(t.id)}
+              className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${tab === t.id ? 'bg-aqua font-medium text-deep shadow-[0_0_24px_-6px_rgba(255,122,61,.9)]' : 'text-muted hover:text-mint'}`}>
+              {t.icon}{t.label}<span className={`font-mono text-[10px] ${tab === t.id ? 'text-deep/70' : 'text-muted/70'}`}>{counts[t.id]}</span>
+            </button>
+          ))}
+        </div>
+        <a href={profile.resume} target="_blank" rel="noreferrer" data-cursor="cv"
+          className="inline-flex items-center gap-2 rounded-full border border-mint/25 bg-deep/60 px-5 py-2.5 text-sm font-medium text-ink transition hover:border-aqua/60">
+          <FileText size={16} className="text-aqua" /> Full CV
+        </a>
+      </div>
+      {RESUME_TABS.map((t) => (
+        <div key={t.id} role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={tab !== t.id} className="panel-in">
+          {t.id === 'experience' && <ExperiencePanel />}
+          {t.id === 'education' && <EducationPanel />}
+          {t.id === 'leadership' && <LeadershipPanel />}
+          {t.id === 'certificates' && <Certificates />}
+        </div>
+      ))}
     </Section>
   )
 }
@@ -611,14 +673,10 @@ export default function App() {
         <Services />
         <AIShowcase />
         <About />
-        <Qualifications />
         <Stack />
-        <Experience />
-        <Demos />
-        <Projects />
+        <Work />
         <CreativeWall />
-        <Leadership />
-        <Certificates />
+        <Resume />
         <BuildBand />
         <Ticker items={["Let's build something", 'Freelance & full-time', 'PH & abroad', 'I reply within a day', 'Your idea, shipped']} />
         <Contact />
