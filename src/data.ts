@@ -192,6 +192,8 @@ export const education = {
   degree: 'BS Information Systems',
   major: 'Major in Business Analytics',
   years: '2022 – 2026',
+  // capstone = the Joshua's Meat Products system in `projects`
+  capstone: { role: 'Lead Programmer', project: "Joshua's Meat Products Inc.", kind: 'Predictive Analytics & Inventory Forecasting System' },
   honors: ["Top 6 Dean's Lister", 'Leadership Award', 'Service Award', 'Loyalty Award – Gawad Hiraya'],
 }
 

@@ -261,6 +261,10 @@ function EducationPanel() {
           <h3 className="font-display text-2xl font-semibold text-white">{education.degree}</h3>
           <p className="text-mint">{education.major}</p>
           <p className="mt-1 text-sm text-muted">{education.school}</p>
+          <p className="mt-3 flex items-start gap-2 text-sm text-ink">
+            <Code2 size={16} className="mt-0.5 shrink-0 text-aqua" />
+            <span><span className="font-semibold text-white">{education.capstone.role}</span> of our capstone project: {education.capstone.project} <span className="text-muted">({education.capstone.kind})</span></span>
+          </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {education.honors.map((h) => <span key={h} className="chip">{h}</span>)}
           </div>
