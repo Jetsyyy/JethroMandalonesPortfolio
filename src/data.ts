@@ -299,6 +299,13 @@ export const projects: Project[] = [
     description:
       'A private memory wall for my BPO training wave: albums for each event, drag-and-drop photo and video uploads that record who posted them and when, comments, emoji reactions, GIFs and @mentions. Sign-up works through admin-made invite codes per team, with limits, expiry and revoke, and only the uploader can edit or delete their memories.',
     tech: ['React', 'Vite', 'Framer Motion', 'Neon Postgres', 'Vercel Blob', 'Vercel'],
+    // the app running locally with sample albums, names and placeholder photos (no real people)
+    shots: [
+      { src: 'projects/wave49a/home.webp', alt: 'Wave 49A home: cinematic album slider' },
+      { src: 'projects/wave49a/albums.webp', alt: 'All albums page with numbered album cards' },
+      { src: 'projects/wave49a/viewer.webp', alt: 'Memory viewer with reactions, reacted-by list and comments' },
+      { src: 'projects/wave49a/grid.webp', alt: 'Album wall with filters by person and media type' },
+    ],
     mock: 'gallery',
   },
   {
