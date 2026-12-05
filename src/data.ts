@@ -262,8 +262,7 @@ export const projects: Project[] = [
   {
     title: "Joshua's Meat Products Inc.",
     kind: 'Predictive Analytics & Inventory Forecasting System',
-    role: 'Lead Programmer / System Analyst · Capstone',
-    badge: 'Capstone project',
+    role: 'Lead Programmer / System Analyst',
     description:
       'A web-based system that forecasts inventory demand and surfaces predictive insights so the business can plan production and cut waste.',
     tech: ['Laravel', 'PHP', 'MySQL', 'Analytics'],
