@@ -3,40 +3,6 @@ import { ArrowUp } from 'lucide-react'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/* ───────── Scramble: text decodes from glyphs when it scrolls into view ───────── */
-const GLYPHS = '!<>-_\\/[]{}=+*^?#01アイウ'
-
-export function Scramble({ text, className }: { text: string; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const [out, setOut] = useState(text)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || reducedMotion()) return
-    let raf = 0
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      io.disconnect()
-      const start = performance.now(), dur = 900
-      const tick = (t: number) => {
-        const k = Math.min(1, (t - start) / dur)
-        const done = Math.floor(k * text.length)
-        setOut(text.split('').map((ch, i) => (i < done || ch === ' ' ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join(''))
-        if (k < 1) raf = requestAnimationFrame(tick)
-      }
-      raf = requestAnimationFrame(tick)
-    }, { threshold: 0.6 })
-    io.observe(el)
-    return () => { io.disconnect(); cancelAnimationFrame(raf) }
-  }, [text])
-
-  return (
-    <span ref={ref} className={className} aria-label={text}>
-      <span aria-hidden>{out}</span>
-    </span>
-  )
-}
-
 /* ───────── Sticker: tilted, draggable badge. Drag it anywhere; double-click snaps it back ───────── */
 type Tone = 'ice' | 'aqua' | 'outline'
 export function Sticker({ children, tone = 'ice', rotate = -6, className = '', style }: {

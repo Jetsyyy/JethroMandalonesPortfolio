@@ -7,7 +7,7 @@
   --color-aqua: #FF7A3D;      /* ember orange – primary accent */
   --color-mint: #FFB37A;      /* amber – highlights */
   --color-ink: #ECEAE6;       /* cloud – body text */
-  --color-muted: #8E8B86;     /* dusty gray – secondary text */
+  --color-muted: #A9A6A0;     /* dusty gray – secondary text (lifted for contrast over smoke) */
 
   /* Smoke layer (names kept from older palettes) */
   --color-space: #0A0A0B;     /* soot black – deepest background */
@@ -81,7 +81,7 @@ body {
     font-weight: 400;
     letter-spacing: -.01em;
     padding-right: .08em;
-    background: linear-gradient(100deg, var(--color-mint), var(--color-emerald) 25%, var(--color-lime) 45%, var(--color-cyan) 70%, var(--color-mint));
+    background: linear-gradient(100deg, var(--color-mint), var(--color-aqua) 25%, var(--color-lime) 50%, var(--color-emerald) 75%, var(--color-mint));
     background-size: 250% 100%;
     -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: aurora-text 9s ease-in-out infinite;
@@ -333,4 +333,11 @@ html.has-cursor iframe { cursor: auto !important; }
   .title-rise { opacity: 1; transform: none; transition: none; }
   .marker { background-size: 100% 100%; transition: none; }
   .roll > span { transition: none; }
+}
+
+/* dark wash behind section headings so text stays readable over bright smoke */
+.head-wash { position: relative; }
+.head-wash::before {
+  content: ''; position: absolute; inset: -2.5rem -4rem; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(10,10,11,.62), rgba(10,10,11,.35) 60%, transparent);
 }
