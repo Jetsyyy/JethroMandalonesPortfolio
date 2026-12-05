@@ -472,6 +472,32 @@ function ProjectMock({ kind }: { kind: Project['mock'] }) {
       </div>
     )
   }
+  if (kind === 'gallery') {
+    // Wave 49A placeholder: an album with a masonry wall and a reaction bar (no real people's photos)
+    const tiles = [['row-span-2', 'from-aqua/45'], ['', 'from-mint/35'], ['', 'from-emerald/40'], ['row-span-2', 'from-lime/30'], ['', 'from-aqua/30'], ['', 'from-mint/45']]
+    return (
+      <div className="flex h-full flex-col gap-3">
+        <div className="flex items-center justify-between rounded-lg bg-deep/70 px-3 py-2">
+          <div>
+            <p className="font-display text-sm font-semibold text-white">🌊 Training Days</p>
+            <p className="text-[10px] text-muted">48 memories · 12 people</p>
+          </div>
+          <span className="rounded-full bg-aqua px-3 py-1 text-[10px] font-semibold text-deep">+ Upload</span>
+        </div>
+        <div className="grid flex-1 grid-cols-4 grid-rows-2 gap-2">
+          {tiles.map(([span, from], i) => (
+            <div key={i} className={`${span} relative rounded-lg border border-mint/10 bg-gradient-to-br ${from} to-deep`}>
+              {i === 1 && <span className="absolute bottom-1.5 left-1.5 rounded bg-black/50 px-1 text-[8px] text-ink">▶ 0:24</span>}
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center gap-2 rounded-lg bg-deep/70 px-3 py-2 text-[11px]">
+          {['🔥 12', '😂 8', '❤️ 15', '🥹 4'].map((r) => <span key={r} className="rounded-full bg-dark px-2 py-0.5 text-ink">{r}</span>)}
+          <span className="ml-auto text-[10px] text-muted">6 comments</span>
+        </div>
+      </div>
+    )
+  }
   if (kind === 'mobile') {
     return (
       <div className="flex h-full items-center justify-center">

@@ -257,7 +257,7 @@ export type Project = {
   link?: string
   // real screenshots in public/projects/<slug>/; shown in the browser frame instead of the mock
   shots?: { src: string; alt: string }[]
-  mock: 'analytics' | 'chat' | 'mobile' | 'web' | 'ojt'
+  mock: 'analytics' | 'chat' | 'mobile' | 'web' | 'ojt' | 'gallery'
 }
 
 export const projects: Project[] = [
@@ -291,6 +291,15 @@ export const projects: Project[] = [
     tech: ['Flutter', 'Riverpod', 'Hive', 'PWA', 'Android'],
     shots: [{ src: 'projects/sandali/preview.webp', alt: 'Sandali: owl mascot holding a clock, with labeled timers, alarms with your music and Planet Race picker' }],
     mock: 'mobile',
+  },
+  {
+    title: 'Wave 49A Memories',
+    kind: 'Private photo & video wall · invite-only web app',
+    role: 'Full-Stack Developer',
+    description:
+      'A private memory wall for my BPO training wave: albums for each event, drag-and-drop photo and video uploads that record who posted them and when, comments, emoji reactions, GIFs and @mentions. Sign-up works through admin-made invite codes per team, with limits, expiry and revoke, and only the uploader can edit or delete their memories.',
+    tech: ['React', 'Vite', 'Framer Motion', 'Neon Postgres', 'Vercel Blob', 'Vercel'],
+    mock: 'gallery',
   },
   {
     title: 'Succor Haven',
