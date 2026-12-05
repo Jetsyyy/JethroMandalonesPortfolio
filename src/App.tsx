@@ -539,7 +539,7 @@ function Work() {
               onClick={() => setActive(n)}
               className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${n === active ? 'bg-aqua font-medium text-deep shadow-[0_0_24px_-6px_rgba(255,122,61,.9)]' : 'text-muted hover:text-mint'}`}
             >
-              {pr.title.replace(' Products Inc.', '')}
+              {pr.title}
             </button>
           ))}
         </div>
