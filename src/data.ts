@@ -46,13 +46,13 @@ export const demos: Demo[] = [
   },
   {
     driveId: '1D-MwmxlJNNfi27Bv9yr7e_NNn0A979mC',
-    title: 'Sandalivid',
-    kind: 'Pixel-art study session app',
+    // the first version of Sandali; the current app is in `projects`
+    title: 'Sandali v1',
+    kind: 'Pixel-art study timer (first version)',
     platform: 'Web',
     stack: 'JavaScript',
     role: 'Developer',
-    // TODO: confirm details for Sandalivid
-    description: 'A cozy pixel-art study room where you set a task, pick a theme and run a focused study-session timer.',
+    description: 'The first version of Sandali: a cozy pixel-art study room where you set a task, pick a theme and run a focused study-session timer. It has since been rebuilt in Flutter (see Projects).',
     highlights: ['Focus session timer', 'Custom themes & colours', 'Hand-crafted pixel-art scene'],
   },
   {
@@ -281,6 +281,16 @@ export const projects: Project[] = [
     tech: ['Flutter', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Vercel'],
     link: 'https://trackit-ojt-system.vercel.app',
     mock: 'ojt',
+  },
+  {
+    title: 'Sandali',
+    kind: '3D-styled time manager · Android app & installable website',
+    role: 'Developer',
+    description:
+      'A time manager for students, built in Flutter: labeled study timers with Pomodoro and history, alarms that ring with your own music, and Planet Race, a fair random name picker for classrooms. One codebase ships as an Android APK and an offline-ready web app, and timers still ring after the app is closed or the page reloads.',
+    tech: ['Flutter', 'Riverpod', 'Hive', 'PWA', 'Android'],
+    shots: [{ src: 'projects/sandali/preview.webp', alt: 'Sandali: owl mascot holding a clock, with labeled timers, alarms with your music and Planet Race picker' }],
+    mock: 'mobile',
   },
   {
     title: 'Succor Haven',
