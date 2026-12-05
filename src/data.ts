@@ -192,6 +192,8 @@ export const education = {
   degree: 'BS Information Systems',
   major: 'Major in Business Analytics',
   years: '2022 – 2026',
+  // Jethro confirmed: capstone was for Genrev Meat Production (2026-12-05)
+  capstone: { role: 'Lead Programmer', project: 'Genrev Meat Production' },
   honors: ["Top 6 Dean's Lister", 'Leadership Award', 'Service Award', 'Loyalty Award – Gawad Hiraya'],
 }
 
@@ -260,8 +262,7 @@ export const projects: Project[] = [
   {
     title: "Joshua's Meat Products Inc.",
     kind: 'Predictive Analytics & Inventory Forecasting System',
-    role: 'Lead Programmer / System Analyst · Capstone',
-    badge: 'Capstone project',
+    role: 'Lead Programmer / System Analyst',
     description:
       'A web-based system that forecasts inventory demand and surfaces predictive insights so the business can plan production and cut waste.',
     tech: ['Laravel', 'PHP', 'MySQL', 'Analytics'],
