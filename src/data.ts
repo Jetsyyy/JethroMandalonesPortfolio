@@ -257,6 +257,8 @@ export type Project = {
   link?: string
   // real screenshots in public/projects/<slug>/; shown in the browser frame instead of the mock
   shots?: { src: string; alt: string }[]
+  /** the app's own icon, shown beside the title and in its tab */
+  logo?: string
   mock: 'analytics' | 'chat' | 'mobile' | 'web' | 'ojt' | 'gallery'
 }
 
@@ -274,6 +276,7 @@ export const projects: Project[] = [
   },
   {
     title: 'TrackIt',
+    logo: 'projects/trackit/logo.webp',
     kind: 'Centralized OJT Tracking & Documentation System',
     role: 'Full-Stack Developer · Freelance',
     description:
@@ -284,6 +287,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Sandali',
+    logo: 'projects/sandali/logo.webp',
     kind: '3D-styled time manager · Android app & installable website',
     role: 'Developer',
     description:

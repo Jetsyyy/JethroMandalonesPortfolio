@@ -563,8 +563,9 @@ function Work() {
               role="tab"
               aria-selected={n === active}
               onClick={() => setActive(n)}
-              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${n === active ? 'bg-aqua font-medium text-deep shadow-[0_0_24px_-6px_rgba(255,122,61,.9)]' : 'text-muted hover:text-mint'}`}
+              className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${pr.logo ? 'pl-2' : ''} ${n === active ? 'bg-aqua font-medium text-deep shadow-[0_0_24px_-6px_rgba(255,122,61,.9)]' : 'text-muted hover:text-mint'}`}
             >
+              {pr.logo && <img src={import.meta.env.BASE_URL + pr.logo} alt="" className="h-5 w-5 rounded-md" />}
               {pr.title}
             </button>
           ))}
@@ -590,7 +591,10 @@ function Work() {
               {p.badge && <span className="chip inline-flex items-center gap-1"><Award size={12} /> {p.badge}</span>}
               {p.link && <span className="chip inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-lime shadow-[0_0_6px] shadow-lime" />Live</span>}
             </div>
-            <h3 className="font-display text-3xl font-semibold text-white">{p.title}</h3>
+            <h3 className="flex items-center gap-3 font-display text-3xl font-semibold text-white">
+              {p.logo && <img src={import.meta.env.BASE_URL + p.logo} alt={`${p.title} logo`} className="h-11 w-11 rounded-xl shadow-lg shadow-black/40 ring-1 ring-white/10" />}
+              {p.title}
+            </h3>
             <p className="mt-1 text-lg text-mint">{p.kind}</p>
             <p className="mt-4 leading-relaxed text-muted">{p.description}</p>
             <p className="mt-5 flex items-center gap-2 font-mono text-xs text-muted"><Briefcase size={14} className="text-aqua" /> {p.role}</p>
