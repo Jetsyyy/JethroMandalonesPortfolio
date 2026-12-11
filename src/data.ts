@@ -257,6 +257,8 @@ export type Project = {
   link?: string
   // real screenshots in public/projects/<slug>/; shown in the browser frame instead of the mock
   shots?: { src: string; alt: string }[]
+  /** the app's own icon, shown beside the title and in its tab */
+  logo?: string
   mock: 'analytics' | 'chat' | 'mobile' | 'web' | 'ojt' | 'gallery'
 }
 
@@ -273,7 +275,24 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    title: 'Lasang Pinoy',
+    logo: 'projects/lasang-pinoy/logo.svg',
+    kind: 'Bilingual Filipino dessert recipe site · full-stack web app',
+    role: 'Full-Stack Developer',
+    description:
+      'Step-by-step recipes for the desserts each Philippine province is proud of, in English and Filipino. Recipes switch between metric, US and Filipino tasa/kutsara measures and scale to any number of servings, with a full-screen cooking mode with step timers, a dessert map by province, search by the ingredients you already have, and an ingredient glossary. The home page opens on a 3D bilao and palayok built in three.js.',
+    tech: ['React', 'TypeScript', 'three.js', 'Node.js', 'Express', 'PostgreSQL', 'Drizzle'],
+    shots: [
+      { src: 'projects/lasang-pinoy/home.webp', alt: 'Lasang Pinoy home: 3D bilao of dessert photos under fiesta banderitas' },
+      { src: 'projects/lasang-pinoy/showcase.webp', alt: 'Dessert showcase featuring Buko Pandan' },
+      { src: 'projects/lasang-pinoy/recipe-desktop.webp', alt: 'Sapin-sapin recipe page with prep, cook and rest times' },
+      { src: 'projects/lasang-pinoy/map.webp', alt: 'Dessert map of the Philippines by province' },
+    ],
+    mock: 'web',
+  },
+  {
     title: 'TrackIt',
+    logo: 'projects/trackit/logo.webp',
     kind: 'Centralized OJT Tracking & Documentation System',
     role: 'Full-Stack Developer · Freelance',
     description:
@@ -284,6 +303,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Sandali',
+    logo: 'projects/sandali/logo.webp',
     kind: '3D-styled time manager · Android app & installable website',
     role: 'Developer',
     description:
